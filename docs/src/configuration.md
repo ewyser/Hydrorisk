@@ -43,6 +43,7 @@ prompt: set the variables there.
 |:--|:--|:--|:--|
 | `VOLUME_MOUNT` | Gateway, Daemon, OsmotiC | writable folder for output reachable from the host: the plugin zip (Gateway), job folders and logs (daemon) | the package's own folder |
 | `HYDRORISK_MAX_UPLOAD_MB` | Gateway | largest upload | `2048` |
+| `HYDRORISK_MAX_BODY_KB` | Gateway | largest body of a request other than an upload | `1024` |
 | `HYDRORISK_MAX_ZIP_ENTRIES` | Gateway | most entries in an uploaded archive | `10000` |
 | `HYDRORISK_ENV` | the containers' entrypoints | folder holding a `db-config.toml`, when the variables are not set | `/config` |
 
@@ -56,7 +57,8 @@ and asks for the password):
 | `POSTGRES_PASSWORD` | password of the database's `postgres` user — the one Gateway and the daemon log in with, passed to them as `HYDRORISK_DB_PASSWORD` | asked by `deploy.sh` |
 | `DB_USER`, `DB_NAME` | database user and name | `postgres`, `hydrorisk` |
 | `DB_HOST_PORT` | the database's port on the host (local connections only) | `5433` |
-| `API_HOST_PORT` | Gateway's port on the host, open to the local network | `8001` |
+| `API_HOST_PORT` | Gateway's port on the host | `8001` |
+| `API_HOST_BIND` | the host address Gateway listens on: `127.0.0.1` this machine only, `0.0.0.0` the local network (plain HTTP: tokens cross the network unencrypted) | `127.0.0.1` |
 
 Postgres takes `POSTGRES_PASSWORD` only when the database is first created;
 to change it later, edit it here and deploy again — `deploy.sh` offers to

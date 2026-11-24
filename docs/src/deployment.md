@@ -23,7 +23,7 @@ docker/
 | Service | Image | Port on the host | Writes to |
 |:--|:--|:--|:--|
 | `db` | `hydrorisk-db` | `DB_HOST_PORT` (5433), this machine only | the `db-data` Docker volume |
-| `api` | `hydrorisk-api` | `API_HOST_PORT` (8001), the local network | `volume/api-data` |
+| `api` | `hydrorisk-api` | `API_HOST_PORT` (8001), this machine only unless `API_HOST_BIND=0.0.0.0` | `volume/api-data` |
 | `daemon` / `daemon-gpu` | `hydrorisk-daemon` | — | `volume/daemon-data` |
 
 The api and the daemon wait until the database is healthy. The daemon is
@@ -69,8 +69,11 @@ docker/deploy/deploy.sh --reload   # reloads every tarball
 `deploy.sh` creates `.env` on the first run (asking for the database
 password, see [Configuration](@ref)), loads the images whose tarball changed,
 starts `db` and `api` — and the daemon, on CPU or GPU — and waits until the
-API answers. It ends by printing the API's address on the local network: the
-URL users enter in the QGIS plugin. On Windows, `deploy.bat` runs the same
+API answers. It ends by printing the URL users enter in the QGIS plugin. By
+default the API answers this machine only (`API_HOST_BIND=127.0.0.1`): it
+speaks plain HTTP, and a token sent from another machine would cross the
+network unencrypted. Set `API_HOST_BIND=0.0.0.0` in `docker/deploy/.env` to
+open it to the local network, where that network is trusted. On Windows, `deploy.bat` runs the same
 script through WSL.
 
 After a code change: rebuild the affected images, then `deploy.sh`. Images

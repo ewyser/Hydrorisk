@@ -167,10 +167,12 @@ services:
     volumes:
       - ../volume/api-data:/mnt/output
     ports:
-      # All interfaces on purpose: QGIS plugins on other machines of the
-      # local network connect to http://<this machine's IP>:API_HOST_PORT
-      # (deploy.sh prints it).
-      - "${API_HOST_PORT:-8001}:8000"
+      # This machine only by default (API_HOST_BIND=127.0.0.1): the API
+      # speaks plain HTTP, so a token sent from another machine crosses the
+      # network readable by anyone on it. API_HOST_BIND=0.0.0.0 in .env opens
+      # it to the local network - QGIS plugins on other machines then connect
+      # to http://<this machine's IP>:API_HOST_PORT (deploy.sh prints it).
+      - "${API_HOST_BIND:-127.0.0.1}:${API_HOST_PORT:-8001}:8000"
     networks:
       - hydrorisk-net
     depends_on:

@@ -586,11 +586,15 @@ fi
 
 API_PORT="${API_HOST_PORT:-8001}"
 echo "✅ Stack is up. API: http://localhost:${API_PORT}/  ·  DB: localhost:${DB_HOST_PORT:-5433} (this machine only)"
-if [ -n "$LAN_IP" ]; then
-    echo "   QGIS plugin on other machines of the network: http://${LAN_IP}:${API_PORT}/"
+if [ "${API_HOST_BIND:-127.0.0.1}" = "127.0.0.1" ]; then
+    echo "   The API answers this machine only (API_HOST_BIND=127.0.0.1). For QGIS on other machines,"
+    echo "   set API_HOST_BIND=0.0.0.0 in docker/deploy/.env and deploy again - over plain HTTP, tokens"
+    echo "   then cross the network unencrypted."
+elif [ -n "$LAN_IP" ]; then
+    echo "   QGIS plugin on other machines of the network: http://${LAN_IP}:${API_PORT}/ (plain HTTP)"
     check_api_firewall "$API_PORT"
 else
-    echo "   QGIS plugin on other machines of the network: http://<this machine's IP>:${API_PORT}/"
+    echo "   QGIS plugin on other machines of the network: http://<this machine's IP>:${API_PORT}/ (plain HTTP)"
 fi
 docker compose ps
 

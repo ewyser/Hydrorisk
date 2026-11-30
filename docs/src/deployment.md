@@ -15,7 +15,7 @@ docker/
 ├── seed/             make-seed.sh, and hydrorisk.sql: the initial database
 └── volume/           what the containers write for the host
     ├── api-data/     hydrorisk_plugin.zip, and hydrorisk_plugin_without_inversion.zip
-    └── daemon-data/  job folders and logs
+    └── daemon-data/  job folders (job/) and logs
 ```
 
 ## The services
@@ -23,12 +23,17 @@ docker/
 | Service | Image | Port on the host | Writes to |
 |:--|:--|:--|:--|
 | `db` | `hydrorisk-db` | `DB_HOST_PORT` (5433), this machine only | the `db-data` Docker volume |
-| `api` | `hydrorisk-api` | `API_HOST_PORT` (8001), this machine only unless `API_HOST_BIND=0.0.0.0` | `volume/api-data` |
+| `api` | `hydrorisk-api` | `API_HOST_PORT` (8001), this machine only unless `API_HOST_BIND=0.0.0.0` | `volume/api-data`; removes job folders in `volume/daemon-data/job` |
 | `daemon` / `daemon-gpu` | `hydrorisk-daemon` | — | `volume/daemon-data` |
 
 The api and the daemon wait until the database is healthy. The daemon is
 started with a Compose profile: `daemon` (CPU) or `daemon-gpu` (NVIDIA GPU,
 when `nvidia-smi` works).
+
+The api mounts the daemon's `job/` at the path the daemon sees it at
+(`/mnt/output/job`), the path the database holds: it removes a job's folder
+when the job is deleted, and the `run/` folder of a paused or queued job
+when it is aborted (the state a pause saved).
 
 ## 1. Build the images
 

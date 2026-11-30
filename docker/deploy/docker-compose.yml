@@ -55,10 +55,10 @@ x-daemon: &daemon
   # The image's own CMD is an idle `bash` for interactive use
   # (docker run -it ... bash) - under compose there's no TTY/open stdin,
   # so that would read EOF immediately and exit right after entrypoint.sh's
-  # MPI/CUDA setup. Daemon.run() (Daemon.jl/src/run.jl) is the
+  # MPI/CUDA setup. Daemon.run() (Daemon.jl/src/api/run.jl) is the
   # actual long-running process - it polls the jobs table in db (through
   # Datastore.jl) and dispatches work to a worker pool, analogous to
-  # api's Hydrorisk.start_server(...). `bash -lc` (not a plain argv list)
+  # api's Gateway.start_server(...). `bash -lc` (not a plain argv list)
   # so $DAEMON - set as an image ENV var in the Dockerfile - expands at
   # container start.
   #
@@ -71,7 +71,7 @@ x-daemon: &daemon
   #
   # Output lands on the bind-mounted host volume below ($VOLUME_MOUNT)
   # without anything wired here: cORIUm puts dump/ there
-  # (resolve_dump_dir in cORIUm.jl/src/home/program/workflow/cORE.jl), and
+  # (resolve_dump_dir in cORIUm.jl/src/home/api/startup.jl), and
   # OsmotiC's __init__ does the same for job/, and Daemon.run() for logs/
   # (both via resolve_sys_dir in OsmotiC.jl/src/boot/needs/utils.jl) - each
   # falling back to its in-container default if the mount isn't writable.
@@ -100,7 +100,7 @@ x-daemon: &daemon
   # No TTY on purpose: Daemon.run()'s status display only redraws in place
   # (ANSI cursor codes, every tick) on a terminal - without one it prints
   # a status block only when the status changes
-  # (Daemon.jl/src/run.jl), which is what log viewers that don't
+  # (Daemon.jl/src/api/run.jl), which is what log viewers that don't
   # interpret cursor codes (Docker Desktop's Logs tab) need. A long-running
   # daemon still accumulates those, so cap the log (~30 MB max).
   logging:
@@ -164,8 +164,18 @@ services:
     # the host as volume/api-data/hydrorisk_plugin.zip (and
     # hydrorisk_plugin_without_inversion.zip) - falling back to the
     # in-container gis/ if the mount isn't writable.
+    #
+    # The daemon's job folders are mounted at the path the daemon sees them
+    # at (/mnt/output/job), the path it stores in the database (jld2_path):
+    # Gateway removes a job's folder when the job is deleted, and the run/
+    # folder of a paused or queued job when it is aborted (its saved state,
+    # Datastore.job_run_dir). Without this mount both went unnoticed: the
+    # path does not exist in this container, so nothing was removed. The
+    # entrypoint's chown of $VOLUME_MOUNT reaches these files too: harmless,
+    # apiuser and the daemon's mpiuser are both uid 1000.
     volumes:
       - ../volume/api-data:/mnt/output
+      - ../volume/daemon-data/job:/mnt/output/job
     ports:
       # This machine only by default (API_HOST_BIND=127.0.0.1): the API
       # speaks plain HTTP, so a token sent from another machine crosses the

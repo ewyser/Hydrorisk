@@ -20,7 +20,7 @@ sequenceDiagram
     D->>O: new_job, then prepare
     O->>DB: reads the input datasets
     D->>O: execute
-    O->>C: one leg per time step
+    O->>C: one run over the period
     O-->>D: progress, checks for abort
     D->>DB: task status and progress
     D->>O: post
@@ -61,9 +61,9 @@ process, which runs OsmotiC's three tasks:
 1. **prepare** reads every input dataset through Datastore, clipped to the
    area, fits them onto the grid of the elevation model, and writes the
    simulation's input file;
-2. **execute** runs cORIUm over the period, one leg per time step of the
-   input series, reporting progress at each checkpoint and stopping if the
-   user aborts;
+2. **execute** runs cORIUm once over the period: the rain and the point
+   inflows change within the run, as the input file's roadmap says. It
+   reports progress at each output time and stops if the user aborts;
 3. **post** stores the requested results (the job's `save.results`) as raster
    datasets, owned by the user and linked to the job: **simulations**, each in the
    category of the quantity it holds (`height`, `discharge_x`, `height_max`, …).
@@ -80,8 +80,10 @@ The plugin's **Job Monitor** follows the jobs live (server-sent events from
 Gateway, which reads the status the daemon writes). A pause or an abort
 reaches the running worker through the database and stops it within a couple
 of seconds, between two solver time steps. A **paused** job frees its worker
-and keeps its state — cORIUm saves it, OsmotiC records where the run stopped —
-so **Resume** continues where it stopped. A resubmitted job re-runs only the
+and keeps its state in the job folder's `run/` — cORIUm saves it, OsmotiC
+records where the run stopped — so **Resume** continues where it stopped. An
+abort keeps nothing: `run/` is removed, by the daemon for a running job, by
+Gateway for a paused or queued one. A resubmitted job re-runs only the
 tasks that did not complete, from their start.
 
 → [Daemon: job lifecycle](hydrorisk://daemon/job_lifecycle/) ·
@@ -93,7 +95,7 @@ tasks that did not complete, from their start.
 The results are datasets like any other: listed in the **Results** tool
 (under *Simulations*), loaded as layers, stepped through in **Explore raster**,
 read at gauges with **Extract timeserie from point**, usable as inputs of another
-job where it takes them (an inversion's recovered bed as an elevation). Deleting the job deletes them too.
+job where it takes them (an inversion's recovered bed as an elevation). Deleting the job deletes them too, and its folder on the server.
 
 → [OsmotiC: outputs](hydrorisk://osmotic/outputs/)
 

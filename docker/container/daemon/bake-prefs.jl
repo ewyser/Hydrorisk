@@ -52,7 +52,9 @@ if !CUDA_ONLY
     # HDF5.jl + HDF5_jll -> system parallel HDF5. Same keys/values as
     # cORIUm.jl/src/boot/needs/setup_mpi.jl, so an opt-in re-run of that script
     # (CORIUM_RECONFIGURE=1) rewrites identical values and doesn't invalidate the
-    # cache. HDF5_jll is listed in cORIUm.jl's [extras] for this preference.
+    # cache. HDF5_jll is not a dependency of cORIUm.jl: this (uuid, name) form
+    # adds it to [extras] (in the image's copy of its Project.toml), where a
+    # preference counts.
     Preferences.set_preferences!(UUID("f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"),
         "libhdf5"    => ENV["CORIUM_HDF5_LIB"],
         "libhdf5_hl" => ENV["CORIUM_HDF5_HL_LIB"];
@@ -65,9 +67,10 @@ end
 
 # CUDA.jl -> local toolkit at $CUDA_ROOT. Same string format as
 # CUDA.set_runtime_version!(v; local_toolkit=true). A preference only counts
-# in a project that lists the package: cORIUm.jl has CUDA_Runtime_jll in its
-# [extras]; for Daemon.jl this (uuid, name) form adds it there (in the
-# image's copy of its Project.toml).
+# in a project that lists the package: neither cORIUm.jl nor Daemon.jl does
+# (cORIUm.jl's [extras] lost it and HDF5_jll on 2026-11-22), so this
+# (uuid, name) form adds it to [extras] (in the image's copy of each
+# Project.toml).
 Preferences.set_preferences!((UUID("76a88914-d11a-5bdc-97e0-2f5a05c973a2"), "CUDA_Runtime_jll"),
     "version" => ENV["CORIUM_CUDA_VERSION"],
     "local"   => "true";

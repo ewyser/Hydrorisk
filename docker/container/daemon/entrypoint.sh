@@ -13,7 +13,7 @@ set -euo pipefail
 # to mpiuser for everything else. chown + chmod are both attempted, each
 # failure-tolerant; on mount backends that ignore them (virtiofs for Windows
 # drives) the solver's resolve_dump_dir() falls back to an in-container
-# directory (see cORE.jl) rather than crashing.
+# directory (see cORIUm.jl/src/home/api/startup.jl) rather than crashing.
 if [ "$(id -u)" = "0" ]; then
     mount_dir="${VOLUME_MOUNT:-}"
     if [ -n "$mount_dir" ] && [ -d "$mount_dir" ]; then
@@ -21,7 +21,7 @@ if [ "$(id -u)" = "0" ]; then
         # mpiuser. Each step is independent and failure-tolerant - some mount
         # backends (virtiofs for Windows drives) silently ignore chown/chmod,
         # in which case the solver's own resolve_dump_dir() falls back to an
-        # in-container directory rather than crashing (see cORE.jl).
+        # in-container directory rather than crashing (see startup.jl).
         mkdir -p "$mount_dir/dump"        2>/dev/null || true
         chown -R mpiuser:mpiuser "$mount_dir" 2>/dev/null || true
         chmod -R u+rwX,go+rwX    "$mount_dir" 2>/dev/null || true

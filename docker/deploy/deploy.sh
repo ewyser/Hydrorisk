@@ -486,8 +486,11 @@ echo ""
 read -p "Also start daemon? (needs a GPU, or falls back to CPU) [y/N]: " with_daemon
 
 # daemon's output goes to ../volume/daemon-data (bind mount) - check that
-# what the container writes there actually lands in this folder.
+# what the container writes there actually lands in this folder. Its job/
+# is mounted into api too (docker-compose.yml), even when the daemon is not
+# started: created here, else Docker would create it root-owned on Linux.
 mkdir_p "$DAEMON_DIR"
+mkdir_p "$DAEMON_DIR/job"
 DAEMON_DIR="$(cd "$DAEMON_DIR" && pwd)"
 if [[ "$with_daemon" =~ ^[Yy]$ ]]; then
     rm -f "$DAEMON_DIR/.docker-probe"

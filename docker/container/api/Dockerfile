@@ -57,8 +57,12 @@ ENV DEBIAN_FRONTEND=noninteractive
 # libsqlite3-0 needed here too - GDAL_jll's libproj.so is dlopen'd again at
 # runtime (Gateway.jl's own GDAL/ArchGDAL usage), not just during the
 # precompile step above.
+# postgis and postgresql-client give raster2pgsql, shp2pgsql and psql:
+# Datastore.jl imports an uploaded raster or shapefile by piping the loader
+# into psql (add_from_file.jl). Ubuntu's PostGIS 3.2 loader writes plain SQL,
+# which the db image's PostGIS 3.4 runs.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    zip ca-certificates libsqlite3-0 \
+    zip ca-certificates libsqlite3-0 postgis postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
 ENV JULIA_DIR=/opt/julia

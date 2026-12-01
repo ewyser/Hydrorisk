@@ -97,7 +97,14 @@ The results are datasets like any other: listed in the **Results** tool
 read at gauges with **Extract timeserie from point**, usable as inputs of another
 job where it takes them (an inversion's recovered bed as an elevation). Deleting the job deletes them too, and its folder on the server.
 
-→ [OsmotiC: outputs](hydrorisk://osmotic/outputs/)
+A job can keep its results as files on the server instead, for large results or
+to read them outside QGIS: the job settings' **Advanced** section (**Store
+results**, `save.as = "file"`). `post` then writes an HDF5 file per result in the
+job folder, not datasets; Gateway serves them and the **Results** tool's
+**Download files** saves them.
+
+→ [OsmotiC: outputs](hydrorisk://osmotic/outputs/) ·
+[Gateway: results as files](hydrorisk://gateway/using_the_api/#The-life-of-a-job)
 
 ## Another workflow: bathymetry inversion
 

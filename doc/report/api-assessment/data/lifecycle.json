@@ -1,0 +1,27 @@
+{
+ "without_job_json_err_chars": 2773,
+ "lifecycle_id": "lifecycle-so7em0oa",
+ "running_after_s": 48.4,
+ "pause_s": 6.5,
+ "paused_at_percent": 22.58,
+ "resumed_first_percent": 0.0,
+ "resume_running_after_s": 2.2,
+ "lifecycle_status": "completed",
+ "lifecycle_total_s": 431.8,
+ "files": {
+  "files": [
+   {
+    "name": "lifecycle_h.h5",
+    "size": 88847968
+   },
+   {
+    "name": "lifecycle_hmax.h5",
+    "size": 3606741
+   }
+  ]
+ },
+ "resubmit_completed_status": "completed",
+ "abort_id": "abort-test-znadzx5b",
+ "abort_s": 2.7,
+ "resubmitted_runs": true
+}

@@ -1,0 +1,29 @@
+\begin{tabular}{llrr}\toprule
+& route & cases & as documented\\\midrule
+\texttt{GET} & \texttt{/} & 1 & 1 \\
+\texttt{GET} & \texttt{/health} & 1 & 1 \\
+\texttt{GET} & \texttt{/docs} & 1 & 1 \\
+\texttt{GET} & \texttt{/openapi.yaml} & 1 & 1 \\
+\texttt{GET} & \texttt{/users/me} & 3 & 3 \\
+\texttt{GET} & \texttt{/users/me/stats} & 2 & 2 \\
+\texttt{GET} & \texttt{/catalogs} & 1 & 1 \\
+\texttt{GET} & \texttt{/catalogs/\{name\}} & 6 & 6 \\
+\texttt{GET} & \texttt{/workflow} & 1 & 1 \\
+\texttt{GET} & \texttt{/datasets} & 7 & 7 \\
+\texttt{POST} & \texttt{/datasets} & 19 & 18 \\
+\texttt{DELETE} & \texttt{/datasets/\{table\}} & 3 & 3 \\
+\texttt{GET} & \texttt{/datasets/\{table\}/file} & 27 & 27 \\
+\texttt{GET} & \texttt{/datasets/\{table\}/bands} & 15 & 15 \\
+\texttt{GET} & \texttt{/datasets/\{table\}/bands/\{rid\}} & 9 & 9 \\
+\texttt{GET} & \texttt{/datasets/\{table\}/columns/\{col\}/bounds} & 4 & 4 \\
+\texttt{GET} & \texttt{/uploads/\{upload\_id\}/events} & 1 & 1 \\
+\texttt{GET} & \texttt{/jobs} & 2 & 2 \\
+\texttt{POST} & \texttt{/jobs} & 14 & 13 \\
+\texttt{GET} & \texttt{/jobs/events} & 1 & 1 \\
+\texttt{GET} & \texttt{/jobs/\{id\_hash\}} & 3 & 3 \\
+\texttt{PATCH} & \texttt{/jobs/\{id\_hash\}} & 9 & 9 \\
+\texttt{DELETE} & \texttt{/jobs/\{id\_hash\}} & 3 & 3 \\
+\texttt{GET} & \texttt{/jobs/\{id\_hash\}/files} & 2 & 2 \\
+\texttt{GET} & \texttt{/jobs/\{id\_hash\}/files/\{name\}} & 4 & 4 \\
+\texttt{GET} & \texttt{/jobs/\{id\_hash\}/events} & 4 & 3 \\
+\bottomrule\end{tabular}

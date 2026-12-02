@@ -1,0 +1,212 @@
+{
+ "latency": {
+  "GET /docs": {
+   "n": 1,
+   "median_s": 0.001,
+   "max_s": 0.001
+  },
+  "GET /openapi.yaml": {
+   "n": 1,
+   "median_s": 0.0019,
+   "max_s": 0.0019
+  },
+  "GET /": {
+   "n": 1,
+   "median_s": 0.0139,
+   "max_s": 0.0139
+  },
+  "GET /health": {
+   "n": 1,
+   "median_s": 0.0346,
+   "max_s": 0.0346
+  },
+  "GET /users/me": {
+   "n": 3,
+   "median_s": 0.0368,
+   "max_s": 0.0373
+  },
+  "GET /jobs": {
+   "n": 2,
+   "median_s": 0.07619999999999999,
+   "max_s": 0.0793
+  },
+  "GET /jobs/{id_hash}": {
+   "n": 9,
+   "median_s": 0.0772,
+   "max_s": 0.1501
+  },
+  "GET /catalogs/{name}": {
+   "n": 6,
+   "median_s": 0.0776,
+   "max_s": 0.0816
+  },
+  "DELETE /datasets/{table}": {
+   "n": 7,
+   "median_s": 0.0847,
+   "max_s": 0.1735
+  },
+  "GET /workflow": {
+   "n": 1,
+   "median_s": 0.085,
+   "max_s": 0.085
+  },
+  "GET /catalogs": {
+   "n": 1,
+   "median_s": 0.0911,
+   "max_s": 0.0911
+  },
+  "GET /datasets": {
+   "n": 18,
+   "median_s": 0.09165,
+   "max_s": 1.9313
+  },
+  "POST /datasets": {
+   "n": 23,
+   "median_s": 0.0941,
+   "max_s": 5.8561
+  },
+  "GET /jobs/{id_hash}/files": {
+   "n": 3,
+   "median_s": 0.1106,
+   "max_s": 0.5377
+  },
+  "PATCH /jobs/{id_hash}": {
+   "n": 9,
+   "median_s": 0.1142,
+   "max_s": 0.4117
+  },
+  "DELETE /jobs/{id_hash}": {
+   "n": 4,
+   "median_s": 0.12415000000000001,
+   "max_s": 0.1538
+  },
+  "GET /users/me/stats": {
+   "n": 2,
+   "median_s": 0.1365,
+   "max_s": 0.1705
+  },
+  "GET /datasets/{table}/bands": {
+   "n": 79,
+   "median_s": 0.1406,
+   "max_s": 1.0931
+  },
+  "GET /jobs/{id_hash}/files/{name}": {
+   "n": 4,
+   "median_s": 0.14805,
+   "max_s": 0.2088
+  },
+  "GET /datasets/{table}/columns/{col}/bounds": {
+   "n": 18,
+   "median_s": 0.1894,
+   "max_s": 0.5327
+  },
+  "GET /datasets/{table}/bands/{rid}": {
+   "n": 41,
+   "median_s": 0.2551,
+   "max_s": 1.5222
+  },
+  "POST /jobs": {
+   "n": 15,
+   "median_s": 0.3184,
+   "max_s": 0.5927
+  },
+  "GET /datasets/{table}/file": {
+   "n": 79,
+   "median_s": 0.3876,
+   "max_s": 5.6377
+  }
+ },
+ "lifecycle-so7em0oa": {
+  "minutes": 7.235802280902862,
+  "early_completed": 0
+ },
+ "evidence": {
+  "minutes": 3.013340739409129,
+  "early_completed": 1
+ },
+ "misfits": {
+  "1": {
+   "velocity_m_s": 1.3,
+   "velocity_pct": 86.5,
+   "surface_cm": 160.0,
+   "surface_pct": 2733.2
+  },
+  "2": {
+   "velocity_m_s": 1.2,
+   "velocity_pct": 84.9,
+   "surface_cm": 160.0,
+   "surface_pct": 2225.9
+  },
+  "3": {
+   "velocity_m_s": 1.2,
+   "velocity_pct": 82.5,
+   "surface_cm": 160.0,
+   "surface_pct": 1612.1
+  },
+  "4": {
+   "velocity_m_s": 1.1,
+   "velocity_pct": 78.5,
+   "surface_cm": 160.0,
+   "surface_pct": 1145.0
+  },
+  "5": {
+   "velocity_m_s": 1.1,
+   "velocity_pct": 74.5,
+   "surface_cm": 150.0,
+   "surface_pct": 833.0
+  },
+  "6": {
+   "velocity_m_s": 1.1,
+   "velocity_pct": 72.0,
+   "surface_cm": 150.0,
+   "surface_pct": 566.3
+  },
+  "7": {
+   "velocity_m_s": 1.0,
+   "velocity_pct": 71.4,
+   "surface_cm": 140.0,
+   "surface_pct": 396.9
+  },
+  "8": {
+   "velocity_m_s": 1.0,
+   "velocity_pct": 70.8,
+   "surface_cm": 130.0,
+   "surface_pct": 327.1
+  },
+  "9": {
+   "velocity_m_s": 1.0,
+   "velocity_pct": 69.3,
+   "surface_cm": 120.0,
+   "surface_pct": 291.6
+  },
+  "10": {
+   "velocity_m_s": 1.0,
+   "velocity_pct": 68.4,
+   "surface_cm": 110.0,
+   "surface_pct": 228.6
+  },
+  "11": {
+   "velocity_m_s": 1.0,
+   "velocity_pct": 68.6,
+   "surface_cm": 110.0,
+   "surface_pct": 196.3
+  },
+  "12": {
+   "velocity_m_s": 1.0,
+   "velocity_pct": 69.0,
+   "surface_cm": 100.0,
+   "surface_pct": 209.9
+  },
+  "13": {
+   "velocity_m_s": 0.99,
+   "velocity_pct": 68.1,
+   "surface_cm": 100.0,
+   "surface_pct": 205.5
+  }
+ },
+ "inversion": {
+  "changed_cells": 1093,
+  "min_m": -4.9134521484375,
+  "max_m": 0.230377197265625
+ }
+}

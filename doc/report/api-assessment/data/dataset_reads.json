@@ -1,0 +1,139 @@
+[
+ {
+  "name": "manning",
+  "format": "table",
+  "category": "manning",
+  "table": "table_4de661af_d346_43e5_8f38_d9de359b510e",
+  "n_bands": 0,
+  "download_s": 0.185,
+  "same_as_source": true
+ },
+ {
+  "name": "altimetry",
+  "format": "raster",
+  "category": "altitude",
+  "table": "raster_c13fb83e_ad6a_40ac_b846_4c0d79c0fd9c",
+  "n_bands": 0,
+  "download_s": 0.431,
+  "bytes": 457680,
+  "same_as_source": true,
+  "note": "stored without nodata: (257, 501) -> (228, 501), cells kept as the source, 0 filled"
+ },
+ {
+  "name": "dem",
+  "format": "raster",
+  "category": "altitude",
+  "table": "raster_ee9899e3_8731_4f40_afa7_c193e5906e10",
+  "n_bands": 0,
+  "download_s": 0.432,
+  "bytes": 3933182,
+  "same_as_source": true,
+  "note": "stored without nodata: (1016, 970) -> (1016, 967), cells kept as the source, 0 filled"
+ },
+ {
+  "name": "landuse",
+  "format": "raster",
+  "category": "landuse",
+  "table": "raster_b9e33b53_a862_49a0_85f7_5188b1bba7a5",
+  "n_bands": 0,
+  "download_s": 0.453,
+  "bytes": 3945356,
+  "same_as_source": true,
+  "note": "1016x970x1 Float32"
+ },
+ {
+  "name": "drains",
+  "format": "vector",
+  "category": "point",
+  "table": "vector_91d70725_696f_4dee_87ad_13f611a33094",
+  "n_bands": 0,
+  "download_s": 0.167,
+  "features": 2,
+  "same_as_source": true
+ },
+ {
+  "name": "flux_input",
+  "format": "vector",
+  "category": "point",
+  "table": "vector_0cda7a44_b182_47a7_b522_82e7a8ef1d89",
+  "n_bands": 0,
+  "download_s": 0.234,
+  "features": 1,
+  "same_as_source": true
+ },
+ {
+  "name": "observed_water_surface",
+  "format": "raster",
+  "category": "water_surface",
+  "table": "raster_cc2ed8e2_b402_430f_87e8_cc8483092610",
+  "n_bands": 0,
+  "download_s": 0.494,
+  "bytes": 254902,
+  "same_as_source": true,
+  "note": "170x374x1 Float32"
+ },
+ {
+  "name": "hyetogram",
+  "format": "table",
+  "category": "precipitation",
+  "table": "table_fc3aa7a8_235d_40e4_aad0_862ec84509a7",
+  "n_bands": 0,
+  "download_s": 0.209,
+  "same_as_source": true
+ },
+ {
+  "name": "CHCPC_00005_20240624235500_20240626020000",
+  "format": "raster",
+  "category": "precipitation",
+  "table": "raster_ca526529_87d9_4c77_b916_200bdb26a6cb",
+  "n_bands": 312
+ },
+ {
+  "name": "infiltration",
+  "format": "table",
+  "category": "infiltration",
+  "table": "table_f712b5c2_fecd_49a5_a5f9_794ced3c703e",
+  "n_bands": 0,
+  "download_s": 0.219,
+  "same_as_source": true
+ },
+ {
+  "name": "reference_uy_cropped",
+  "format": "raster",
+  "category": "velocity_y",
+  "table": "raster_551d2f7d_1d7c_416e_b4ac_eb26c4c8773d",
+  "n_bands": 0,
+  "download_s": 0.593,
+  "bytes": 254878,
+  "same_as_source": true,
+  "note": "170x374x1 Float32"
+ },
+ {
+  "name": "sewers",
+  "format": "vector",
+  "category": "link",
+  "table": "vector_dede56c9_e367_483a_bb7f_c97ceb23feb4",
+  "n_bands": 0,
+  "download_s": 0.232,
+  "features": 11,
+  "same_as_source": true
+ },
+ {
+  "name": "reference_ux_cropped",
+  "format": "raster",
+  "category": "velocity_x",
+  "table": "raster_7c881087_ae06_4b3c_994a_45f585bcc0ea",
+  "n_bands": 0,
+  "download_s": 0.487,
+  "bytes": 254878,
+  "same_as_source": true,
+  "note": "170x374x1 Float32"
+ },
+ {
+  "name": "CHCPC_00005_20240624235500_20240626020000",
+  "format": "raster series",
+  "n_bands": 312,
+  "download_s": 5.638,
+  "bytes": 567098574
+ }
+]

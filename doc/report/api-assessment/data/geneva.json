@@ -1,0 +1,145 @@
+{
+ "id": "geneva-storm-hrgm32az",
+ "status": "completed",
+ "wall_s": 1151.6,
+ "err": null,
+ "tasks": [
+  {
+   "name": "prepare",
+   "step": "done",
+   "status": "completed",
+   "percent": 100.0,
+   "detail": null,
+   "err_msg": null,
+   "completed_at": "2026-12-02T11:59:15",
+   "started_at": "2026-12-02T11:59:08"
+  },
+  {
+   "name": "execute",
+   "step": "done",
+   "status": "completed",
+   "percent": 100.0,
+   "detail": null,
+   "err_msg": null,
+   "completed_at": "2026-12-02T12:18:09",
+   "started_at": "2026-12-02T11:59:15"
+  },
+  {
+   "name": "post",
+   "step": "done",
+   "status": "completed",
+   "percent": 100.0,
+   "detail": null,
+   "err_msg": null,
+   "completed_at": "2026-12-02T12:18:16",
+   "started_at": "2026-12-02T12:18:09"
+  }
+ ],
+ "results": [
+  {
+   "category": "height_max",
+   "name": "Water height maxima hmax [m]",
+   "n_bands": 1,
+   "size": [
+    1016,
+    967
+   ],
+   "bands_s": 0.138,
+   "band_s": 0.309,
+   "file_s": 0.452,
+   "bytes": 3933164
+  },
+  {
+   "category": "velocity",
+   "name": "Velocity time series v(t) [m.s⁻¹]",
+   "n_bands": 35,
+   "size": [
+    1016,
+    967
+   ],
+   "bands_s": 0.111,
+   "band_s": 0.239,
+   "file_s": 1.628,
+   "bytes": 137554408
+  },
+  {
+   "category": "time_of_max",
+   "name": "Time of maximum water height tmax [s]",
+   "n_bands": 1,
+   "size": [
+    1016,
+    967
+   ],
+   "bands_s": 0.134,
+   "band_s": 0.251,
+   "file_s": 0.437,
+   "bytes": 3933164
+  },
+  {
+   "category": "height",
+   "name": "Water height time series h(t) [m]",
+   "n_bands": 35,
+   "size": [
+    1016,
+    967
+   ],
+   "bands_s": 0.109,
+   "band_s": 0.219,
+   "file_s": 1.404,
+   "bytes": 137554408
+  },
+  {
+   "category": "velocity_at_max",
+   "name": "Velocity at maximum water height v(hmax) [m.s⁻¹]",
+   "n_bands": 1,
+   "size": [
+    1016,
+    967
+   ],
+   "bands_s": 0.116,
+   "band_s": 0.23,
+   "file_s": 0.382,
+   "bytes": 3933164
+  }
+ ],
+ "job": {
+  "name": "geneva-storm",
+  "created_at": "2026-12-02T11:59:06.590",
+  "tasks": [
+   {
+    "name": "prepare",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T11:59:15",
+    "started_at": "2026-12-02T11:59:08"
+   },
+   {
+    "name": "execute",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T12:18:09",
+    "started_at": "2026-12-02T11:59:15"
+   },
+   {
+    "name": "post",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T12:18:16",
+    "started_at": "2026-12-02T12:18:09"
+   }
+  ],
+  "status": "completed",
+  "err_msg": null,
+  "id_hash": "geneva-storm-hrgm32az",
+  "completed_at": "2026-12-02T12:18:16"
+ }
+}

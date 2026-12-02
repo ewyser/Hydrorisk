@@ -1,0 +1,107 @@
+{
+ "GET /docs": {
+  "n": 1,
+  "median_s": 0.001,
+  "max_s": 0.001
+ },
+ "GET /openapi.yaml": {
+  "n": 1,
+  "median_s": 0.0019,
+  "max_s": 0.0019
+ },
+ "GET /": {
+  "n": 1,
+  "median_s": 0.0139,
+  "max_s": 0.0139
+ },
+ "GET /health": {
+  "n": 1,
+  "median_s": 0.0346,
+  "max_s": 0.0346
+ },
+ "GET /users/me": {
+  "n": 3,
+  "median_s": 0.0368,
+  "max_s": 0.0373
+ },
+ "GET /catalogs/{name}": {
+  "n": 6,
+  "median_s": 0.0776,
+  "max_s": 0.0816
+ },
+ "DELETE /datasets/{table}": {
+  "n": 7,
+  "median_s": 0.0847,
+  "max_s": 0.1735
+ },
+ "GET /workflow": {
+  "n": 1,
+  "median_s": 0.085,
+  "max_s": 0.085
+ },
+ "GET /jobs": {
+  "n": 2,
+  "median_s": 0.08645,
+  "max_s": 0.0936
+ },
+ "GET /catalogs": {
+  "n": 1,
+  "median_s": 0.0911,
+  "max_s": 0.0911
+ },
+ "GET /datasets": {
+  "n": 10,
+  "median_s": 0.0912,
+  "max_s": 1.9313
+ },
+ "POST /datasets": {
+  "n": 23,
+  "median_s": 0.0941,
+  "max_s": 5.8561
+ },
+ "GET /jobs/{id_hash}": {
+  "n": 2,
+  "median_s": 0.09535,
+  "max_s": 0.1087
+ },
+ "GET /users/me/stats": {
+  "n": 2,
+  "median_s": 0.1365,
+  "max_s": 0.1705
+ },
+ "GET /datasets/{table}/bands": {
+  "n": 65,
+  "median_s": 0.1446,
+  "max_s": 1.0931
+ },
+ "PATCH /jobs/{id_hash}": {
+  "n": 1,
+  "median_s": 0.165,
+  "max_s": 0.165
+ },
+ "DELETE /jobs/{id_hash}": {
+  "n": 1,
+  "median_s": 0.1715,
+  "max_s": 0.1715
+ },
+ "GET /datasets/{table}/columns/{col}/bounds": {
+  "n": 18,
+  "median_s": 0.1894,
+  "max_s": 0.5327
+ },
+ "GET /datasets/{table}/bands/{rid}": {
+  "n": 36,
+  "median_s": 0.26005,
+  "max_s": 1.5222
+ },
+ "GET /datasets/{table}/file": {
+  "n": 67,
+  "median_s": 0.3776,
+  "max_s": 5.6377
+ },
+ "POST /jobs": {
+  "n": 12,
+  "median_s": 0.40249999999999997,
+  "max_s": 0.7598
+ }
+}

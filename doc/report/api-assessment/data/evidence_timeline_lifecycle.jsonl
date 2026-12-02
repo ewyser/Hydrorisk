@@ -1,0 +1,24 @@
+{"t": 1796208042.0326688, "status": "submitted", "tasks": []}
+{"t": 1796208044.0852852, "status": "fetched", "tasks": []}
+{"t": 1796208056.42531, "status": "pending", "tasks": []}
+{"t": 1796208087.354893, "status": "in-progress", "tasks": []}
+{"t": 1796208094.040875, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 0.0, "step": "preparing job"}]}
+{"t": 1796208106.303471, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 6.25, "step": "init_h5_file executed"}]}
+{"t": 1796208110.372767, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 12.5, "step": "get_point executed"}]}
+{"t": 1796208112.409507, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 18.75, "step": "get_link executed"}]}
+{"t": 1796208114.4672132, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 37.5, "step": "get_infiltration_depth executed"}]}
+{"t": 1796208116.506176, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 50.0, "step": "get_height executed"}]}
+{"t": 1796208118.547338, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 100.0, "step": "get_gauge_depth executed"}]}
+{"t": 1796208120.6447911, "status": "completed", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}]}
+{"t": 1796208120.905279, "status": "pausing", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}]}
+{"t": 1796208129.065877, "status": "pausing", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 0.0, "step": "executing job"}]}
+{"t": 1796208163.963202, "status": "pausing", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 5m52s"}]}
+{"t": 1796208168.063753, "status": "paused", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "paused", "percent": 3.23, "step": "paused by user"}]}
+{"t": 1796208173.413878, "status": "pending", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "paused", "percent": 3.23, "step": "paused by user"}]}
+{"t": 1796208175.457933, "status": "in-progress", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "paused", "percent": 3.23, "step": "paused by user"}]}
+{"t": 1796208187.7135339, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 0.0, "step": "executing job"}]}
+{"t": 1796208193.889865, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 6.45, "step": "chckpt 2/31 | ETA 2m50s"}]}
+{"t": 1796208200.083039, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 9.68, "step": "chckpt 3/31 | ETA 2m49s"}]}
+{"t": 1796208206.3234549, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 12.9, "step": "chckpt 4/31 | ETA 2m54s"}]}
+{"t": 1796208214.576459, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 16.13, "step": "chckpt 5/31 | ETA 3m00s"}]}
+{"t": 1796208222.8331132, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 19.35, "step": "chckpt 6/31 | ETA 2m52s"}]}

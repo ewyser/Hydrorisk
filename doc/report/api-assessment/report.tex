@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sev}[1]{\textbf{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Hydrorisk through its API\\[2pt]\large Functionality, ease of use and performance,
+  with a Geneva storm and a bathymetry inversion}
+\author{}
+\date{2 December 2026 --- \code{dev}: Gateway \code{1728b00}, Daemon \code{3462e03},
+  OsmotiC \code{78e6dea}, Datastore \code{bb29fac}, cORIUm \code{266c9cd}}
+
+\begin{document}\sloppy
+\maketitle
+
+\begin{abstract}
+We used the Hydrorisk platform the way a client program would: a new user, \code{claude},
+holding only a token, uploaded the data of two real cases through the REST API, ran a
+simulation of the Geneva storm of 25~June~2024 driven by the CombiPrecip radar, ran a
+bathymetry inversion of the StreamFlow Surveyor reach, and read every result back, with no
+access to the database or the servers in between. \textbf{All 26 routes of the API work},
+and both cases ran to completion: of 142 recorded checks, 139 behave as documented. Uploaded
+rasters, vectors and tables come back as they were sent, pause, resume and abort act within
+seconds, and a warm request is answered in about 0.1\,s. Three checks fail against the
+documentation. A job's event stream ends as soon as one task has finished, because the
+job reads \code{completed} between two tasks, so a client following one job misses the rest
+of it. A job configuration written from the documentation is accepted and then fails, because
+OsmotiC needs a field (\code{job.json}) that the documentation calls informational. And a
+radar folder holding one stray file (a viewer's \code{.aux.xml}) cannot be uploaded, with no
+cause given. The other findings concern messages a user can act on, and a few documentation
+gaps.
+\end{abstract}
+
+\section{Problem and scope}
+The platform's users reach it through the QGIS plugin, and the plugin through the REST API
+(Gateway). The question here is whether the platform is \emph{complete and usable through the
+API alone}:
+\begin{enumerate}
+\item \textbf{Functionality.} Does every route do what its documentation says, for normal use
+  and for errors? Do the data come back as they were sent?
+\item \textbf{The two workflows, end to end.} Can a client upload the data of a real simulation
+  and of a real inversion, run them, follow them, and read the results?
+\item \textbf{Performance.} How long do requests, uploads, downloads and jobs take?
+\item \textbf{Ease of use.} What does a client have to know, or guess, that the API and its
+  documentation do not tell?
+\end{enumerate}
+Out of scope: the QGIS plugin's interface (not clicked through; it calls the same routes),
+the Docker deployment, and the physics of the results. Nothing in the platform was changed.
+
+\section{Method}
+\begin{description}
+\item[Platform.] Gateway and the daemon from the \code{dev} heads above, started from source on
+  one laptop, against the real local database \code{hydrorisk} (PostgreSQL~18.0 with
+  PostGIS~3.6.0, Postgres.app):
+  \begin{itemize}
+  \item Gateway on \code{127.0.0.1:8000}, Julia~1.10.5 with 4 threads;
+  \item the daemon with one worker process (one job at a time), its Julia threads one per CPU thread;
+  \item the machine: Intel Core i5-1038NG7 (4 cores, 8 threads, 2.0\,GHz), 16\,GB, macOS~15.5,
+    no GPU, so cORIUm runs on the CPU.
+  \end{itemize}
+\item[The user.] \code{claude} was created in the database with the SQL of Datastore's console
+  \code{db_add_user} (\code{scripts/add_user.jl}); its token is kept outside the repository.
+  From then on, every action went through the API.
+\item[The client.] \code{scripts/client.py}: Python's standard library only (\code{urllib}),
+  like the plugin, building the upload body the plugin builds. Every request is timed and
+  logged (\code{data/calls.jsonl}); every check records what the documentation leads to expect
+  and what came back (\code{data/checks.jsonl}). A check is counted once, its last run.
+\item[The data.]
+  \begin{itemize}
+  \item Geneva (\code{Projet_Innosuisse_HydroRisk/data/Geneve}): elevation (1016$\times$970 cells
+    of 2\,m), land use with its Manning and infiltration tables, two drains (point inflows),
+    eleven sewer links, a hyetogram;
+  \item the CombiPrecip radar series of 25--26~June~2024 (312 files of 5~minutes,
+    \code{precip/Morges 25_06_2024/CPC_5min});
+  \item StreamFlow Surveyor: the altimetry (257$\times$501 cells of 2\,m) as prior bed, the
+    observed velocity components and water surface (170$\times$374), and the inflow point
+    (3\,m$^3$/s).
+  \end{itemize}
+\item[The stages.] In order, each a script in \code{scripts/}: the routes needing no data
+  (\code{check_basics.py}); the uploads (\code{upload_data.py}, \code{upload_radar.py}); reading
+  each dataset back and comparing it with its source file (\code{check_datasets.py}); the job
+  routes and the job lifecycle on a short Geneva run (\code{check_jobs.py}); the Geneva storm
+  (\code{run_geneva.py}); the inversion (\code{run_inversion.py}). Figures and tables are drawn
+  from the logs (\code{figures.py}, \code{tables.py}).
+\end{description}
+
+\section{What works}
+\begin{table}[ht]\centering\small
+\caption{Every route of the specification, the cases checked and the cases behaving as
+documented. The three failures are findings F1--F3 (section~\ref{sec:findings}).}
+\label{tab:coverage}
+\input{tables/coverage.tex}
+\end{table}
+
+\paragraph{All routes, as documented.} Table~\ref{tab:coverage} lists the 26 routes. Each was
+called in normal use and, where it has them, in its error cases:
+\begin{itemize}
+\item \textbf{Authentication and ownership.} Without a token or with an unknown one, 401 with
+  \code{WWW-Authenticate: Bearer}. Another user's dataset answers 404, to reading as to deleting.
+\item \textbf{Refused submissions} answer with a message saying what to change: a job name
+  outside \code{[A-Za-z0-9_-]{1,48}} (400), a dataset that does not exist or is someone else's
+  (422), an unknown result variable or \code{save.as} (422), a body over 1\,MB (413), a name
+  already used (409). A status change that does not apply answers 409 or 422 with the allowed
+  ones; deleting a running job, 409 (``abort it first'').
+\item \textbf{Self-description.} \code{/catalogs} and \code{/workflow} give the categories and
+  formats of the inputs, the result variables, the workflows' tasks, the statuses and where
+  results can go: enough to build forms, as the plugin does.
+\end{itemize}
+
+\paragraph{Data come back as they were sent.} Each uploaded dataset was downloaded and compared
+with its source file (\code{check_datasets.py}):
+\begin{itemize}
+\item rasters: same grid, georeferencing, pixel type, nodata and every pixel (land use, velocity
+  components, water surface). An elevation is stored without nodata, as documented: its edge
+  rows and columns holding nodata are cut (Geneva 1016$\times$970 $\to$ 1016$\times$967,
+  altimetry 257$\times$501 $\to$ 228$\times$501), and every cell kept equals the source;
+\item the radar series: 312 steps with their times; a step read back holds the radar file's
+  value in each of its 350\,169 cells with data, and nodata ($-9999$) in the 104\,231 outside the
+  radar's coverage;
+\item shapefiles: same features, geometries and attribute values (the sewers' 3-D lines come back
+  with a measure $M=0$ added, finding L6);
+\item tables: same rows and columns; a column's bounds as the source's.
+\end{itemize}
+
+\paragraph{The job lifecycle} (figure~\ref{fig:lifecycle}). A short Geneva job (30 simulated
+minutes, the hyetogram as rain, results as files) was paused at 22.6\,\% of its execution,
+resumed, and ran to completion:
+\begin{itemize}
+\item \textbf{pause}: the job was \code{paused} 6.5\,s after the request; a second pause was
+  refused (409);
+\item \textbf{resume}: the run continued from its 7th checkpoint, not from the start;
+\item \textbf{files}: the two result files listed with their sizes, downloaded whole (88.8\,MB in
+  0.21\,s), with the HDF5 signature; a name outside the folder answers 404;
+\item \textbf{abort}: another job, aborted while executing, was \code{aborted} 2.7\,s after the
+  request; resubmitted, it ran again from the start, was aborted again and deleted;
+\item \textbf{delete}: a deleted job, its files and its folder are gone.
+\end{itemize}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/timeline_lifecycle.pdf}
+\caption{The lifecycle job's tasks as its event stream reported them, from the client following
+it: \code{prepare}, \code{execute} paused at 22.6\,\% (shaded) and resumed from its last saved
+state, \code{post} writing the two result files.}
+\label{fig:lifecycle}
+\end{figure}
+
+\section{The two cases}
+
+\subsection{The Geneva storm of 25 June 2024}
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/geneva.pdf}
+\caption{The Geneva simulation, read back through the API. Left: the radar rain at the grid's
+middle (\code{GET /datasets/{table}/file?start&end}), and the water on the ground at each saved
+state (the depth series, 35 bands). Right: the maximum water depth over a hillshade of the
+stored elevation (2.0$\times$1.9\,km).}
+\label{fig:geneva}
+\end{figure}
+The job reads the Geneva elevation, land use with its Manning and infiltration tables (field
+\code{CODE_OTEMO}), the two drains and the eleven sewer links, and as rain the CombiPrecip
+series: from 16:50 to 19:40 (radar time), 34 steps of 5~minutes, 4.2\,mm in all at Geneva,
+4.1\,mm/h at most --- the storm hit Morges harder. Results every 5~minutes (\code{tC} 300\,s),
+kept in the database: the depth and velocity series and three maxima.
+
+It ran to completion in 19.2~minutes: \code{prepare} 8\,s, \code{execute} 18.9~minutes for
+170 simulated minutes (9 times faster than real time, on the CPU), \code{post} 8\,s for the five
+results (72 bands). Each result was then read back (figure~\ref{fig:geneva}): a series of
+35 bands (137.6\,MB) in 1.4--1.6\,s, a maximum (3.9\,MB) in 0.4\,s. Water deeper than 2\,cm
+covers 11\,716 cells (4.7\,ha) at its maximum, along the stream crossing the grid and in a pond
+to the west, 1.64\,m deep at most. The water on the ground peaks at 6\,200\,m$^3$ at 17:30; its
+fast rise in the first 15~minutes, with little rain yet, comes from the drains' inflows.
+
+\subsection{The StreamFlow Surveyor bathymetry inversion}
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/inversion.pdf}
+\caption{The inversion, read back through the API. Left: the recovered bed (a result dataset)
+minus the prior, on the reach, over a hillshade of the recovered bed. Right: the misfit after
+each iteration, as the job's progress messages reported it; the job kept the bed of
+iteration~11.}
+\label{fig:inversion}
+\end{figure}
+The job takes the altimetry as prior bed (stored without its nodata edges, 228$\times$501
+cells), the inflow point (3\,m$^3$/s), and as observations the two velocity components and the
+water surface (170$\times$374); its settings, \code{general.inverse}, are those of the November
+runs on this reach (at most 30 iterations, each a flow run to a steady state within 30 simulated
+minutes, the bed corrected between them).
+
+It ran to completion in 22.7~minutes: \code{prepare} 4\,s, \code{inverse} 22.5~minutes,
+\code{post} 4\,s. It stopped by itself after 14 iterations (``misfit no longer decreasing''),
+keeping the bed of iteration~11. Its progress messages give each iteration's misfit
+(figure~\ref{fig:inversion}): the velocity from 86.5 to 68.6\,\%, the water surface from 2733 to
+196\,\% (1.1\,m off). The recovered bed lowers the channel along the reach, by up to 4.9\,m
+(1093 cells changed). Seven datasets came back, each read through the API: the recovered bed
+(one band, usable as the elevation of another job) and, per iteration (14 bands), the bed, the
+velocity misfit, and the steady state's depth and velocity components.
+
+The prior is a choice of this test: \code{altimetry.tif} probably holds the water's surface in
+the channel, as an airborne survey does, which would explain the water surface 1.6\,m off at the
+start. The folder also holds \code{excavated_dem.tif}, with the channel cut in, a closer prior.
+The platform's behaviour does not depend on that choice; the quality of the bed does, and is out
+of scope here.
+
+\section{Performance}
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/latency.pdf}
+\caption{Response time of every request, by route (warm: Gateway running for minutes; one dot per
+request, the bar the median), and of the first request of each route after Gateway started
+(cold). The fastest dots of a route are requests refused before any work (no token, body too
+large). File downloads and uploads depend on their size.}
+\label{fig:latency}
+\end{figure}
+
+\paragraph{Requests} (figure~\ref{fig:latency}). Once Gateway has served a route, it answers in
+about 0.1\,s: 35\,ms for the user, 75--95\,ms for lists and catalogs, 0.14\,s for a raster's
+bands, 0.4\,s for a job submission (each dataset checked). The first request of a route after
+Gateway starts takes up to 2\,s (Julia compiles the route on first use); over the first
+requests, the median was 0.25\,s against 0.075\,s warm.
+
+\paragraph{Uploads} (figure~\ref{fig:uploads}, table~\ref{tab:uploads}). Accepting a file takes
+0.1--1.5\,s; importing it, 1--4\,s for the small ones. The first upload, the Geneva elevation
+(3.95\,MB), took 15.6\,s, the land use of the same size 1.2\,s: the first import compiles the
+import code. The radar series (312 files, 85.6\,MB, a zip of 80.3\,MB) was accepted in 1.5\,s
+and imported in 23.3\,s.
+
+\paragraph{Downloads.} A raster of 0.25--4\,MB in 0.4--0.5\,s; 34 radar steps (61.8\,MB) in
+1.0\,s, the whole series (312 steps, 567\,MB) in 5.1\,s; a result series of 35 bands
+(137.6\,MB) in 1.5\,s; a result file (88.8\,MB) in 0.21\,s.
+
+\paragraph{Jobs} (table~\ref{tab:jobs}). On this CPU, the Geneva grid (982\,472 cells of 2\,m)
+runs 4.3 (the lifecycle job's heavy hyetogram) to 9 (the radar storm) times faster than real
+time. The inversion ran 14 steady flows of its 114\,228-cell grid in 22.5~minutes, about
+1.6~minutes each. \code{prepare} and \code{post} take seconds: 8\,s for the Geneva results,
+to files or to the database. Pause and abort take effect within 7 and 3\,s.
+
+\begin{table}[ht]\centering\small
+\caption{Each upload: the time to the 202, and to the end of the import (the stream's last
+message).}
+\label{tab:uploads}
+\input{tables/uploads.tex}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{Task times as the client saw them on the job's stream [s], and the time from submission
+to the end [min]. The lifecycle job's \code{execute} includes its pause.}
+\label{tab:jobs}
+\input{tables/jobs.tex}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/uploads.pdf}
+\caption{Each upload, sorted by size: accepted (the 202) and imported (the stream's last
+message). The failed one is the radar folder with a stray file (F3).}
+\label{fig:uploads}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/timeline_evidence.pdf}
+\caption{Finding F1: a job's tasks as its event stream reported them. Just after
+\code{prepare}, the job reads \code{completed} (dotted line), and a stream following it ends
+there; the job had been asked to pause and went on afterwards.}
+\label{fig:evidence}
+\end{figure}
+
+\section{Ease of use}
+What a client program needs, and where it finds it:
+\begin{itemize}
+\item \textbf{Starting is easy.} A token, \code{/catalogs} and the upload form are enough to
+  upload data; the event stream of an upload (\code{Location} of the 202) tells when it is done,
+  replaying what was missed.
+\item \textbf{A job configuration is the hard part.} The specification (\code{JobConfig}) covers
+  \code{job}, \code{source} and \code{save}; the solver settings (\code{general.instr},
+  \code{param}), \code{dest} and \code{job.json} are left to OsmotiC's documentation, which is
+  not published. Writing the two configurations took the configuration of an earlier job read
+  from the database; a client without that access would have had OsmotiC's
+  \code{configuration.md} only, which calls \code{job.json} informational (finding F2). This is
+  the 24~November audit's M2, still open.
+\item \textbf{Finding a new dataset} still means comparing \code{GET /datasets} before and after
+  the upload, or matching its name: the 202 and the final event do not give the table (audit M3,
+  still open). The listing is a flat list, not ``grouped by category'' as the API documentation
+  says (L4).
+\item \textbf{Following a job} needs care: a client following one job's stream must not take
+  \code{completed} for the end (F1); the plugin follows the list's stream (\code{/jobs/events}),
+  which does not end, and sees only a brief \code{completed} between two tasks.
+\item \textbf{Errors} are mostly clear, with three exceptions: a job that fails in the daemon
+  reports a Julia stack trace with the whole configuration (2773 characters for F2); an upload
+  with an unknown extension fails with \code{KeyError: key "xyz" not found} (M1); a failed radar
+  import says only \code{Error in add_from_folder} (F3).
+\item \textbf{Progress} is reported at every saved state (\code{chckpt 7/31 | ETA 2m25s}),
+  enough for a progress bar.
+\end{itemize}
+
+\section{Findings}\label{sec:findings}
+
+\subsection*{\sev{High} F1 --- A job's event stream ends after its first task}
+\code{GET /jobs/{id}/events} is documented to end ``once the job is completed, failed or
+aborted''. Gateway derives a job's status from its task rows (\code{status_check},
+\code{src/fun/jobs.jl}): when every task row so far is completed, the job reads
+\code{completed}. Between two tasks, before the next task's row exists, that is the case, and
+the stream ends (\code{src/endpoint/jobs/events.jl}, line~54).
+
+\emph{Live.} Twice: on a job just after \code{prepare} (the stream's last event:
+\code{completed}, tasks \code{prepare}; \code{GET} right after: \code{running}, \code{execute}
+in progress), and on another after \code{execute}, before \code{post} (stream closed after
+382.6\,s; \code{post} ran 3\,s later, for 10\,s). Figure~\ref{fig:evidence}. A client
+following one job therefore reports it finished while it still computes, and before its
+results exist. \code{GET /jobs/{id}} reads \code{completed} in the same gaps. The test client
+had to reconnect and check that \code{post} had completed.
+
+\emph{Recommendation.} Derive \code{completed} only when the workflow's last task is completed
+(\code{post}), or read the job row's own status, which the daemon keeps \code{running} until
+the end.
+
+\subsection*{\sev{High} F2 --- A configuration written from the documentation fails in the daemon}
+OsmotiC's \code{generate_job} writes \code{cfg["job"]["json"]["path"]}, so it needs
+\code{job.json}. The configuration documentation calls that field informational
+(``\code{file}, \code{created}: informational. OsmotiC rewrites it''), and the API specification
+does not mention it. Gateway accepts a configuration without it.
+
+\emph{Live.} Without \code{job.json}: 201, then \code{failed} in the daemon within seconds, with
+\code{err_msg} holding \code{KeyError: key "json" not found}, the stack trace and the whole
+configuration (2773 characters). The plugin sets the field, so only API clients meet this.
+
+\emph{Recommendation.} Let OsmotiC create \code{job.json} when it is missing; and see M3.
+
+\subsection*{\sev{Medium} F3 --- A stray file in a radar folder makes its upload fail, without a cause}
+The folder importer (Datastore \code{add_from_folder}) passes every file of the folder to the
+product's file-name parser. The CombiPrecip folder held a GDAL sidecar,
+\code{CPC2417717009_00005.001.h5.aux.xml}, written by a viewer on 19~November; parsing its
+name fails. The plugin zips every file of the folder, so a QGIS user meets the same failure.
+
+\emph{Live.} The folder as it is: 202, then \code{Error in add_from_folder} on the stream ---
+Datastore logs the exception, but Gateway forwards only the message, so neither the plugin nor
+a script learns the cause. The 312 \code{.h5} files alone imported in 23.3\,s.
+
+\emph{Recommendation.} Import only the files the product's name pattern matches, and say which
+were skipped; forward the exception's message to the stream.
+
+\subsection*{\sev{Medium} M1 --- An upload is checked only after it is accepted}
+An unknown category or file extension is accepted (202) and fails on the event stream; a
+client that does not read the stream sees a success. The category's message is clear (it lists
+the valid ones); the extension's is \code{KeyError: key "xyz" not found}. The category case is
+the audit's M4.
+
+\emph{Recommendation.} Check the category and the extension before answering, with a 422 that
+lists the accepted ones.
+
+\subsection*{\sev{Medium} M2 --- \code{job.json} and the solver settings are not in the specification}
+See F2 and the ease of use above (the audit's M2).
+
+\subsection*{\sev{Medium} M3 --- An upload does not say which dataset it created}
+The audit's M3, still open. Here every new dataset was found by its name in \code{GET /datasets}.
+
+\subsection*{\sev{Low} L1 --- A rejected upload's 401 is cut short}
+Without a token, Gateway answers 401 before reading the body, as fixed after the audit (H1),
+then closes the connection before the end of its own response: Python's \code{urllib} raises
+\code{IncompleteRead} where a client expects a 401. The status line and the start of the body
+arrive.
+
+\subsection*{\sev{Low} L2 --- A failed job's folder stays after it is deleted}
+\code{DELETE /jobs/{id}} removes the folder named by the job's \code{jld2_path}, which the daemon
+records once the job is built. A job that failed before (F2) leaves an empty folder.
+
+\subsection*{\sev{Low} L3 --- \code{bands/{rid}} of a static raster is a tile}
+For a raster without time steps, \code{GET /datasets/{table}/bands} reports 0 bands and
+\code{bands/1} returns the first $100\times100$ tile, not the raster. Neither is documented.
+
+\subsection*{\sev{Low} L4 --- Documentation drift}
+\begin{itemize}
+\item \code{GET /datasets} is described as ``grouped by category''; it is a flat list.
+\item The upload messages show the server's temporary paths (\code{Detected file path:
+  /var/folders/...}), and a folder is named \code{extracted} in its final message.
+\end{itemize}
+
+\subsection*{\sev{Low} L5 --- Progress drops to 0\,\% on resume}
+On resume, the first event reports \code{execute} at 0\,\% (``executing job''), then at the
+next checkpoint the run's true progress (25.8\,\%): a progress bar jumps back for about 10\,s.
+
+\subsection*{\sev{Low} L6 --- 3-D lines come back with a measure}
+The sewers, \code{LINESTRING Z} in their shapefile, come back as \code{LINESTRING ZM} with
+$M=0$; coordinates and attributes are unchanged. Field names come back in lower case, with the
+database's \code{gid}.
+
+\section{Summary and priorities}
+The platform does what a client needs through the API alone: every route works, data keep
+their values both ways, and both a radar-driven simulation and a bathymetry inversion ran from
+upload to results without touching the database or the servers. Requests are fast once Gateway
+is warm, and the lifecycle controls act within seconds. In order of what they cost a user:
+\begin{enumerate}
+\item \textbf{F1}, the job stream ending after the first task: a script that follows its job
+  believes it is over before its results exist. One condition in \code{status_check}.
+\item \textbf{F2} with \textbf{M2}: a client writing a configuration from the documentation
+  fails. Make OsmotiC tolerant of a missing \code{job.json}, and publish the configuration
+  (the solver settings, \code{dest}, \code{job.json}) in the specification, or a template route
+  as the audit proposed.
+\item \textbf{F3}: one stray file blocks a radar folder. Filter the folder by the product's
+  file names, and forward the import's error to the stream.
+\item \textbf{M1, M3}: check an upload before accepting it, and say which dataset it created.
+\item The low findings: documentation and messages.
+\end{enumerate}
+The data and every script are in this folder: \code{scripts/} reruns the assessment against a
+running platform and a user's token, \code{data/} holds the logs the figures and tables are
+drawn from.
+
+\end{document}

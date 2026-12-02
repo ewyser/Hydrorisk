@@ -1,0 +1,23 @@
+{"t": 1796206765.294225, "step": "basics", "method": "GET", "path": "/", "query": "", "status": 200, "seconds": 0.2316, "sent": 0, "received": 86}
+{"t": 1796206765.3532338, "step": "basics", "method": "GET", "path": "/health", "query": "", "status": 200, "seconds": 0.0576, "sent": 0, "received": 25}
+{"t": 1796206765.444315, "step": "basics", "method": "GET", "path": "/docs", "query": "", "status": 200, "seconds": 0.0905, "sent": 0, "received": 572}
+{"t": 1796206765.546574, "step": "basics", "method": "GET", "path": "/openapi.yaml", "query": "", "status": 200, "seconds": 0.1017, "sent": 0, "received": 54624}
+{"t": 1796206765.577461, "step": "basics", "method": "GET", "path": "/users/me", "query": "", "status": 401, "seconds": 0.0303, "sent": 0, "received": 40}
+{"t": 1796206765.626653, "step": "basics", "method": "GET", "path": "/users/me", "query": "", "status": 401, "seconds": 0.0399, "sent": 0, "received": 90}
+{"t": 1796206767.6603782, "step": "basics", "method": "GET", "path": "/users/me", "query": "", "status": 200, "seconds": 2.0331, "sent": 0, "received": 184}
+{"t": 1796206769.143886, "step": "basics", "method": "GET", "path": "/users/me/stats", "query": "", "status": 200, "seconds": 1.4828, "sent": 0, "received": 64}
+{"t": 1796206769.9227798, "step": "basics", "method": "GET", "path": "/catalogs", "query": "", "status": 200, "seconds": 0.7784, "sent": 0, "received": 8060}
+{"t": 1796206770.306031, "step": "basics", "method": "GET", "path": "/catalogs/assimilation_catalog", "query": "", "status": 200, "seconds": 0.3816, "sent": 0, "received": 954}
+{"t": 1796206770.393208, "step": "basics", "method": "GET", "path": "/catalogs/export_catalog", "query": "", "status": 200, "seconds": 0.0811, "sent": 0, "received": 2446}
+{"t": 1796206770.476435, "step": "basics", "method": "GET", "path": "/catalogs/job_catalog", "query": "", "status": 200, "seconds": 0.0821, "sent": 0, "received": 1122}
+{"t": 1796206770.5672781, "step": "basics", "method": "GET", "path": "/catalogs/instr_catalog", "query": "", "status": 200, "seconds": 0.0882, "sent": 0, "received": 316}
+{"t": 1796206770.641483, "step": "basics", "method": "GET", "path": "/catalogs/import_catalog", "query": "", "status": 200, "seconds": 0.0734, "sent": 0, "received": 3129}
+{"t": 1796206770.726243, "step": "basics", "method": "GET", "path": "/catalogs/no_such_catalog", "query": "", "status": 404, "seconds": 0.0779, "sent": 0, "received": 58}
+{"t": 1796206771.203328, "step": "basics", "method": "GET", "path": "/workflow", "query": "", "status": 200, "seconds": 0.4764, "sent": 0, "received": 902}
+{"t": 1796206772.910437, "step": "basics", "method": "GET", "path": "/datasets", "query": "", "status": 200, "seconds": 1.7062, "sent": 0, "received": 2}
+{"t": 1796206773.257654, "step": "basics", "method": "GET", "path": "/jobs", "query": "", "status": 200, "seconds": 0.3464, "sent": 0, "received": 2}
+{"t": 1796206773.450551, "step": "basics", "method": "SSE", "path": "/jobs/events", "events": 1, "heartbeats": 0, "seconds": 0.192}
+{"t": 1796206774.16831, "step": "basics", "method": "GET", "path": "/jobs/no-such-job-12345678", "query": "", "status": 404, "seconds": 0.7095, "sent": 0, "received": 36}
+{"t": 1796206774.567397, "step": "basics", "method": "GET", "path": "/datasets/raster_00000000_0000_0000_0000_000000000000/bands", "query": "", "status": 404, "seconds": 0.3984, "sent": 0, "received": 40}
+{"t": 1796206775.815267, "step": "basics", "method": "GET", "path": "/datasets/raster_1a7b877c_23ac_44d8_8146_01eb4b460c2f/file", "query": "", "status": 404, "seconds": 1.2474, "sent": 0, "received": 40}
+{"t": 1796206776.082763, "step": "basics", "method": "DELETE", "path": "/datasets/raster_1a7b877c_23ac_44d8_8146_01eb4b460c2f", "query": "", "status": 404, "seconds": 0.2669, "sent": 0, "received": 40}

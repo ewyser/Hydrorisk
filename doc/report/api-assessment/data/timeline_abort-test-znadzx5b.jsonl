@@ -1,0 +1,12 @@
+{"t": 1796209102.7224011, "status": "submitted", "tasks": []}
+{"t": 1796209104.761934, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 6.25, "step": "init_h5_file executed"}]}
+{"t": 1796209106.79931, "status": "completed", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}]}
+{"t": 1796209107.9926631, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 0.0, "step": "executing job"}]}
+{"t": 1796209110.057773, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 36s"}]}
+{"t": 1796209114.20681, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 6.45, "step": "chckpt 2/31 | ETA 1m34s"}]}
+{"t": 1796209114.945569, "status": "aborting", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 6.45, "step": "chckpt 2/31 | ETA 1m34s"}]}
+{"t": 1796209117.0856981, "status": "aborted", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "aborted", "percent": 6.45, "step": "chckpt 2/31 | ETA 1m34s"}]}
+{"t": 1796209118.068555, "status": "pending", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "pending", "percent": null, "step": null}]}
+{"t": 1796209120.115634, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 35s"}]}
+{"t": 1796209120.426324, "status": "aborting", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 35s"}]}
+{"t": 1796209122.4659069, "status": "aborted", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "aborted", "percent": 3.23, "step": "chckpt 1/31 | ETA 35s"}]}

@@ -1,0 +1,12 @@
+# downloads the scripts compare and the figures read once (results, rasters): regenerated
+data/downloads/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Python
+__pycache__/

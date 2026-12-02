@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sev}[1]{\textbf{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Hydrorisk through its API, again\\[2pt]\large The fixes checked live, the platform's behaviour,
+  and the results import}
+\author{}
+\date{2 December 2026 --- \code{dev}: Gateway \code{498a0f9}, Daemon \code{abb7b61}, OsmotiC
+  \code{500e1c1}, Datastore \code{a0a2b0e}, cORIUm \code{266c9cd}, with the uncommitted
+  \code{fix/assessment-findings}}
+
+\begin{document}\sloppy
+\maketitle
+
+\begin{abstract}
+This morning's assessment used the platform through its API alone and found fourteen issues.
+All of them have since been addressed. This re-assessment repeats it on the fixed code, with a
+new user, \code{claude2}, and goes further: how the platform behaves beyond each route's contract
+(the queue, requests at once, memory, logs, restarts and crashes), and where the results import
+(\code{post}) spends its time, up to the size of the Morges 2\,m grid.
+\textbf{Every finding of the first assessment is fixed, each checked live}, and \textbf{all 27
+routes behave as documented in 188 of 188 checks} (139 of 142 before). The two cases ran again
+with identical results, in the same time. Two configurations were built from the new job
+templates alone; a minimal one runs as it is.
+Beyond the contracts, the platform holds up well to a worker's crash, a clean daemon stop and
+a Gateway restart, but \textbf{a job left by a daemon killed outright can never be cleared}
+through the API (N1). Gateway answers one request at a time, so a large download or upload
+stalls every other request for seconds (N2), and it assembles a download whole in memory
+(N3). The results import is fast at Geneva's size (5\,s), half of it spent on one progress
+update per band, each opening a database connection; at Morges's size it is bound by the
+INSERT, 1.9\,s per band, and parallel only across results (N4).
+\end{abstract}
+
+\section{Problem and scope}
+The first assessment (\code{doc/report/api-assessment}) found three failures against the
+documentation (F1--F3), three medium findings (M1--M3) and six low ones (L1--L6). They were
+fixed the same day: F1, F2, F3, M1 and a one-line error message merged into \code{dev}; M3 and
+L1--L6 on \code{fix/assessment-findings}, not yet committed; M2 by job templates
+(\code{feat/job-template}, merged). The questions here:
+\begin{enumerate}
+\item \textbf{The fixes.} Is each finding fixed, seen from a client?
+\item \textbf{Still complete.} Do every route and both cases still work, as fast?
+\item \textbf{Behaviour.} How does the platform behave where no route's contract says: jobs
+  queued, requests and uploads at once, memory, logs, disk, restarts and crashes?
+\item \textbf{The results import.} Users find \code{post} slow. Where does its time go, and
+  how does it grow with the grid?
+\end{enumerate}
+Out of scope, as before: the QGIS plugin's interface, the Docker deployment, the physics.
+
+\section{Method}
+As in the first assessment (its section~2), with these differences:
+\begin{itemize}
+\item \textbf{The code}: \code{dev} at the heads above, in git worktrees outside the repositories,
+  with the uncommitted \code{fix/assessment-findings} changes applied on top; Gateway and the
+  daemon started from them, against the real database \code{hydrorisk}, on the same laptop
+  (Intel Core i5-1038NG7, 4 cores, no GPU).
+\item \textbf{The user}: \code{claude2}, created like \code{claude} (\code{scripts/add_user.jl});
+  every action then went through the API.
+\item \textbf{The configurations} start from the job catalog's templates
+  (\code{scripts/jobs.py}), with the first assessment's solver and inversion settings so that
+  the runs compare; no \code{job.json}, no field taken from an earlier job.
+\item \textbf{New stages}: the platform's behaviour (\code{check_behaviour.py},
+  \code{probe_stall.py}, \code{observe.py} for the restarts); the results import
+  (\code{post_bench.jl}, \code{post_progress.jl}, \code{post_morges.jl}); the memory of each
+  process, sampled every 10--20\,s (\code{data/resources.log}).
+\end{itemize}
+
+\section{The first assessment's findings, now}
+\begin{table}[ht]\centering\small
+\caption{Each finding of the first assessment, and what a client sees now.}
+\label{tab:then}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{1.3cm}>{\raggedright}p{4.3cm}L}\toprule
+finding & then & now (checked live) \\\midrule
+\sev{F1} High & a job's stream ended after its first task & no stream of the 7 jobs followed
+  ended early; a job reads \code{completed} only once \code{post} is \\
+\sev{F2} High & a configuration without \code{job.json} failed in the daemon & no configuration had
+  it; a minimal one (name, period, elevation, rain, \code{tC}, one result) completed in 120\,s \\
+\sev{F3} Medium & a stray file in a radar folder failed its upload, without a cause & the folder
+  as it is imported in 25\,s; its stream says \code{Skipped 1 file(s) not named as CPC files:
+  CPC2417717009_00005.001.h5.aux.xml} \\
+\sev{M1} Medium & an upload checked only after it was accepted & an unknown category or extension:
+  422 at once, with the accepted values \\
+\sev{M2} Medium & \code{job.json} and the solver settings not in the specification & a template
+  per workflow in the job catalog; the specification states what a job must give, OsmotiC fills
+  the rest (\code{dest}, every solver setting, the backend \code{device} on one process) \\
+\sev{M3} Medium & an upload did not say which dataset it made & \code{GET /uploads/{upload_id}}:
+  \code{running} right after the 202, then its datasets; the 202's \code{Location} points to it \\
+\sev{L1} Low & a refused upload's 401 cut short & whole (but see N8) \\
+\sev{L2} Low & a failed job's folder stayed & a job refused when built leaves none \\
+\sev{L3} Low & \code{bands/{rid}} of a static raster was a tile & 404, saying to download the
+  raster whole \\
+\sev{L4} Low & documentation drift; server paths in messages & \code{Detected file: dem.tif};
+  a folder named by itself \\
+\sev{L5} Low & progress back to 0\,\% on resume & resumed at 22.58\,\%, where it was paused \\
+\sev{L6} Low & 3-D lines came back with a measure & \code{LINESTRING Z}, as sent \\
+\bottomrule\end{tabularx}
+\end{table}
+Table~\ref{tab:then}. Errors also read better: the configuration refused for its missing output
+times says \code{ArgumentError: general.param.tC is missing: the output times, every tC seconds
+or the times it lists}, 151 characters, where the first assessment's failure gave a 2773-character
+stack trace with the whole configuration.
+
+\section{What works}
+\begin{table}[ht]\centering\small
+\caption{Every route of the specification, the cases checked and the cases behaving as
+documented. \code{GET /uploads/{upload_id}} is new (M3).}
+\label{tab:coverage}
+\input{tables/coverage.tex}
+\end{table}
+\textbf{All 27 routes, 188 of 188 checks} (table~\ref{tab:coverage}): the first assessment's
+checks, with their expectations where a fix changed them, and the new ones (templates, upload
+status, the behaviour and restart cases). The data still come back as they were sent: rasters
+pixel for pixel, the radar series' 312 steps, vectors and tables.
+
+\paragraph{The two cases again.} The Geneva storm ran in 19.3~minutes (19.2 before) and the
+inversion in 22.2 (22.7), both from configurations built from the templates. Their results are
+identical to the first run's: 11\,716 cells wetter than 2\,cm, 1.64\,m deepest, 6\,162\,m$^3$ on
+the ground at 17:30; 14 iterations, the bed of iteration~11 kept, 1\,093 cells changed, by up to
+4.9\,m. Their figures are those of the first report.
+
+\paragraph{The lifecycle} (figure~\ref{fig:lifecycle}): paused 5.4\,s after the request, resumed
+where it stopped (L5), completed with its files; another job aborted 0.7\,s after the request.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/timeline_lifecycle.pdf}
+\caption{The lifecycle job as its event stream reported it: \code{execute} paused at 22.6\,\%
+(shaded) and resumed from there, then \code{post}; the stream ran to the end (F1).}
+\label{fig:lifecycle}
+\end{figure}
+
+\section{Behaviour}
+
+\paragraph{The queue.} With one worker, two jobs submitted together run one after the other: the
+second is claimed within 3\,s (\code{pending}) and starts when the first ends. A job's
+resubmission runs its unfinished tasks, as documented: a completed job resubmitted reads
+\code{completed} again 2\,s later, its results unchanged. Running a finished job again therefore
+takes deleting it, results included, or a new name. Deleting a job deletes its result datasets
+and its folder, as documented.
+
+\paragraph{Requests at once.} Sixteen \code{GET /datasets} sent together all returned in
+0.39--0.49\,s, 0.49\,s in all, against 0.09\,s alone: Gateway answered them one after the other.
+It runs every request as a task on one thread (\code{HTTP.serve}; its four threads are not used
+for requests), and a request that computes or waits on the database holds the others
+(table~\ref{tab:stall}). The uploads' imports run the same way. Three uploads of the land use at
+once took 3.6\,s each, 3.6\,s in all, and one during a running job 3.1\,s (1.9\,s idle): their
+work is mostly \code{raster2pgsql}'s, outside Julia.
+
+\begin{table}[ht]\centering\small
+\caption{\code{GET /health} sent every 0.25\,s while Gateway works (\code{probe_stall.py}).}
+\label{tab:stall}
+\begin{tabular}{lrrr}\toprule
+while & probes & longest answer [s] & blocked [s] \\\midrule
+nothing & 8 & 0.05 & 0 \\
+the radar series downloads (567\,MB, 6.0\,s) & 10 & 5.29 & 5.3 \\
+the radar folder uploads and imports (22.4\,s) & 62 & 4.05 & 5.1 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Memory} (figure~\ref{fig:memory}). Gateway starts at 0.24\,GB and reached 2.68\,GB
+while it served the radar series (567\,MB): a download is assembled whole, from the database's
+tiles to the GeoTIFF, about four copies of it. A worker holds 1.1--1.3\,GB, the daemon
+0.6--0.85\,GB. The resident size macOS reports falls when it compresses idle memory, so the
+peaks are the measure.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/memory.pdf}
+\caption{Resident memory of each process (one line per process: Gateway and the daemon were
+restarted near the end), with the client's stages.}
+\label{fig:memory}
+\end{figure}
+
+\paragraph{Restarts and crashes} (\code{data/restart_*.jsonl}):
+\begin{itemize}
+\item \textbf{Gateway restarted} during a job: the API refused connections for 54--97\,s (Gateway
+  starts in 46\,s, 91\,s with a job computing); the job went on (45\,\% before, 84\,\% at the
+  reconnection, completed), and a client following it reconnected.
+\item \textbf{The worker killed} (\code{kill -9}) during \code{execute}: the job read
+  \code{failed} 2\,s later, \code{Worker process 2 crashed during job execution}; the daemon
+  started a new worker, and the job, resubmitted, ran from the start to its end.
+\item \textbf{The daemon stopped} (Ctrl+C): the job read \code{failed} at once, \code{Job
+  interrupted: the daemon stopped while it was running. Resubmit it to run its unfinished
+  tasks.}; the workers were removed.
+\item \textbf{The daemon killed} (\code{kill -9}, as an out-of-memory kill, a crash or a power
+  cut does): the worker died with it, and the job stayed \code{running} at 25.8\,\%. A new daemon
+  lists it as running and never runs it. Resubmitting and deleting it answer 409; aborting it
+  answers 200, and it stays \code{aborting} for good. Only the database can clear it (N1).
+\end{itemize}
+
+\paragraph{Logs and disk.}
+\begin{itemize}
+\item The token appears in no log (Gateway's, the daemon's, its \code{logs/}, the job folders),
+  and the database password is masked in the job logs.
+\item The daemon's \code{fetch.log} and \code{launch.log} are opened with \code{"w"}: each start
+  empties them, so the record of what happened before a crash is lost when the daemon comes
+  back; they are also buffered (\code{fetch.log} stayed empty for minutes while the daemon ran a
+  job). Idle, \code{fetch.log} gets a line per poll, about 2\,000 an hour.
+\item Gateway logs each request refused before its body is read (401, 413) as an error with a
+  stack trace (\code{EOFError: read end of file}).
+\item \code{processing.logs} keeps a row per message: 316 for the radar folder, kept after its
+  dataset is deleted (0.7\,MB for 2\,325 rows).
+\item A finished job keeps its \code{input.h5} and \code{output.h5} until it is deleted, its
+  results in the database or not: 87\,MB for the Geneva storm, 11\,MB for the inversion; about
+  70 times more on the Morges grid. Each job folder also holds an empty folder named after it.
+\end{itemize}
+
+\paragraph{Time stamps.} The Geneva job was created at 15:25 and completed at 15:44; its result
+datasets read \code{created_at 14:44:18}, before the job ran. Jobs and tasks are stamped in local
+time, datasets, users and upload statistics in UTC (LibPQ.jl's sessions run in UTC; the database
+in Europe/Zurich), and none carries its zone (N5).
+
+\section{The results import}\label{sec:post}
+\code{post} reads each saved state of the run's output file, derives the results from it (the
+depth $h$ and the speed $v$ from the state $U$, the maxima), and stores each as a band: a row of
+its own, the band sent as raster WKB in one INSERT (Datastore's \code{db_push_band_to_table!},
+since 1~December), by up to four writers, one per result of a field. After each band it reports
+its progress, which the daemon writes to the job's task row.
+
+\paragraph{Where a band's time goes} (\code{post_bench.jl}, table~\ref{tab:post},
+figure~\ref{fig:post}). Each stage was timed apart, on a state of the Geneva storm (982\,472 cells)
+and on the same state tiled $k \times k$, up to the Morges 2\,m grid's size ($k=8$, 62.9 million
+cells, a band of 252\,MB; Morges has 69.7 million).
+
+\begin{table}[ht]\centering\small
+\caption{One band's stages [s], the median of three. A state is read once for its two results:
+half its reading counts per band. The progress update is the same at every size.}
+\label{tab:post}
+\begin{tabular}{rrrrrrr}\toprule
+cells & read (half) & derive & WKB & INSERT & progress & total \\\midrule
+1.0\,M & 0.017 & 0.002 & 0.002 & 0.014 & 0.034 & 0.069 \\
+3.9\,M & 0.057 & 0.009 & 0.008 & 0.055 & 0.034 & 0.163 \\
+15.7\,M & 0.227 & 0.030 & 0.034 & 0.202 & 0.034 & 0.527 \\
+62.9\,M & 0.746 & 0.108 & 0.292 & 1.881 & 0.034 & 3.061 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/post.pdf}
+\caption{Left: the share of each stage in a band's time, and the time per band. Right: the INSERT
+of a depth band and of a speed band, the same band as plain \code{bytea} (no PostGIS) and into a
+column without lz4, against the band's size; the progress update dotted.}
+\label{fig:post}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{At Geneva's size the progress update is half of it.} Each update opens a new
+  database connection (29\,ms of its 34\,ms) to write one row. The Geneva storm's \code{post}
+  makes 73 of them: run as the daemon runs it, it took 4.98 and 4.90\,s; without them, 2.31 and
+  2.43\,s (\code{post_progress.jl}, warm, alternated).
+\item \textbf{At Morges's size the INSERT is.} It grows with the band's bytes, 30\,ms per million
+  cells (134\,MB/s). Neither an asynchronous commit (1.72\,s) nor a table without WAL (1.71\,s)
+  changes it: the disk is not what limits it. The same bytes as plain \code{bytea} take 1.16\,s,
+  so PostGIS's parsing and copying of the raster is about 40\,\%; the rest is the server
+  receiving and compressing 252\,MB. lz4 pays: without it the INSERT takes 2.5 times longer,
+  writing all the bytes. A real Geneva band is stored at 15\,\% of its size (mostly dry cells); the
+  tiled bands compress further, their tiles repeating, so the stored sizes above $k=1$ are not
+  Morges's.
+\item \textbf{Writers.} Four writers store 4.7 times more bands per second than one at 1~million
+  cells (92 against 20), 2 times at 63~million (1.08 against 0.54), the four cores being busy.
+  \code{post} gives each result of a field its own writer: the state's two results ($h$, $v$) get
+  two, and a job exporting only $h$ gets one.
+\end{itemize}
+
+\paragraph{End to end at Morges's size} (\code{post_morges.jl}): the Geneva output tiled
+$8\times8$, six saved states and the maxima, the five results of the storm (15 bands), posted as
+the daemon does it, took 37.8\,s: 2.5\,s per band, more than its stages' sum would give with two
+writers. The reader, the derivation and two writers then share four cores, and every state is
+three arrays of 0.25--0.75\,GB for Julia's garbage collector; the process reached 5.9\,GB
+(writing the tiled file included). At that rate, the Geneva storm's results (73 bands) would take
+3~minutes on the Morges grid, a 6-hour event saved every 5~minutes (147 bands) 6~minutes, and
+every minute (723 bands) half an hour.
+
+\paragraph{What would make it faster}, in the order of what each gains for its effort:
+\begin{enumerate}
+\item \textbf{One connection for a job's progress}, or an update per state or per second rather
+  than per band: \code{post} at Geneva's size halves (4.9 to 2.3\,s); the execute task reports
+  through the same path.
+\item \textbf{Several writers per result}: each band given its \code{rid} by its time step, so
+  that bands written out of order still read in order. A job exporting one result would get four
+  writers: up to 2 times faster at Morges's size.
+\item \textbf{Fewer bytes per band}: the INSERT costs what the server must receive and compress.
+  A depth band is mostly dry; stored as tiles, the dry ones need not be sent (the readers already
+  assemble tiles since the raster-read fix). This changes the storage layout, and every reader
+  with it; the lighter alternative is \code{save.as file} for large grids, which writes the
+  results to HDF5 files without the database.
+\end{enumerate}
+
+\section{Performance}
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/compare.pdf}
+\caption{This assessment against the first: each upload's import, and each task of 10\,s or more
+(shorter task times come from the stream, sampled every 2\,s).}
+\label{fig:compare}
+\end{figure}
+Nothing became slower (figure~\ref{fig:compare}). A warm request is answered in 0.07\,s (median of
+the first stage, 0.074 before), a route's first request after Gateway starts in 0.20\,s (median;
+1.9\,s at most). The jobs' times are those of the first assessment (table~\ref{tab:jobs}).
+\code{post} took 6\,s for the Geneva storm (7 before, read from its task row), \code{prepare} 8\,s.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{figs/latency.pdf}
+\caption{Response time of every request, by route (warm), and of a route's first request after
+Gateway started (cold). The longest warm ones waited behind a large download or upload (N2).}
+\label{fig:latency}
+\end{figure}
+
+\begin{table}[ht]\centering\small
+\caption{Each upload: the time to the 202, and to the end of the import. The elevation, the first
+upload, compiles the import code; the radar folder's includes the client's zipping (4\,s).}
+\label{tab:uploads}
+\input{tables/uploads.tex}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{Task times as the client saw them on the job's stream [s], and from submission to the end
+[min]. The lifecycle job's \code{execute} includes its pause.}
+\label{tab:jobs}
+\input{tables/jobs.tex}
+\end{table}
+
+\section{New findings}\label{sec:findings}
+
+\subsection*{\sev{High} N1 --- A job left by a killed daemon can never be cleared}
+When the daemon dies without stopping (\code{kill -9}, an out-of-memory kill, a crash, a power
+cut, a container killed), its running job stays \code{running}: nothing marks it failed, and a
+new daemon, which lists it, never runs it. Through the API the user can do nothing: resubmit
+and delete answer 409 (``abort it first''); abort answers 200 and leaves the job
+\code{aborting} forever, since no worker exists to confirm it. Its name stays taken. Only an
+update in the database clears it (here: \code{status = 'failed'}, then \code{DELETE}).
+
+\emph{Recommendation.} At start, the daemon marks failed (or requeues) every job a previous
+daemon held, that is, every job in a running state that none of its workers runs; and an abort
+of a job no worker holds completes at once.
+
+\subsection*{\sev{Medium} N2 --- Gateway answers one request at a time}
+Every request runs as a task on one thread, and a request that computes or waits on the database
+holds the others: \code{GET /health} waited 5.3\,s while 567\,MB downloaded, 4.05\,s at the end of a
+radar folder's import; sixteen listings returned one after the other. With several users, one
+user's download stalls everyone's requests and event streams.
+
+\emph{Recommendation.} Run each request on a thread (\code{Threads.@spawn}, or the server's
+own thread pool), and an import off the request thread.
+
+\subsection*{\sev{Medium} N3 --- A download is assembled whole in memory}
+Gateway grew to 2.68\,GB serving a 567\,MB series: the tiles, the assembled array and the
+GeoTIFF are each held whole. Two such downloads at once would need about 5\,GB; in a container
+with a memory limit, Gateway would be killed.
+
+\emph{Recommendation.} Stream a series band by band, or write the GeoTIFF to a temporary file
+and send it from there.
+
+\subsection*{\sev{Medium} N4 --- The results import updates its progress per band, each over a new connection}
+Section~\ref{sec:post}: half of \code{post} at Geneva's size; and one writer per result, so a
+single result gets no parallelism.
+
+\subsection*{\sev{Low} N5 --- Time stamps mix UTC and local time}
+Datasets, users and upload statistics are stamped in UTC, jobs and tasks in local time, all
+without a zone: a result reads as created an hour before its job (two in summer). Use
+\code{timestamptz}, or one time zone for every session.
+
+\subsection*{\sev{Low} N6 --- The daemon empties its logs at each start}
+\code{fetch.log} and \code{launch.log} are opened with \code{"w"} and buffered: after a crash and a
+restart, what happened before is gone. Append, flush each line, and rotate.
+
+\subsection*{\sev{Low} N7 --- A failed job keeps its task in progress}
+After a worker's crash or a daemon's stop, the job reads \code{failed} but its \code{execute} task
+still \code{in-progress}, at the percentage it reached: a client showing tasks shows one running.
+
+\subsection*{\sev{Low} N8 --- Early refusals are logged as errors}
+Each 401 or 413 sent before reading the body (L1's fix) logs \code{Error: error handling request
+EOFError} with a stack trace: noise that hides real errors.
+
+\subsection*{\sev{Low} N9 --- A finished job keeps its raw files}
+\code{input.h5} and \code{output.h5} stay until the job is deleted, even when its results are in
+the database: 87\,MB for the Geneva storm, gigabytes on the Morges grid. Each job folder also holds
+an empty folder of its own name.
+
+\section{Summary and priorities}
+The fixes did what they were meant to: every finding of the first assessment is gone, seen from
+a client, and nothing became slower. A configuration can now be written from the job catalog's
+templates alone, and an upload says what it made. The platform recovers from a worker's crash, a
+clean daemon stop and a Gateway restart. In order of what they cost a user:
+\begin{enumerate}
+\item \textbf{N1}: a job left by a killed daemon blocks its name for good, and only the database
+  can clear it. Mark such jobs failed when the daemon starts.
+\item \textbf{N2, N3}: one large download stalls every user's requests for seconds, and needs four
+  times its size in memory. Threads for requests; stream downloads.
+\item \textbf{N4}: the results import. One connection for the progress halves it at Geneva's size;
+  writers per band, rather than per result, double a single result's at Morges's size; beyond
+  that, fewer bytes per band.
+\item The low findings: time zones, logs, task states, log noise, disk.
+\end{enumerate}
+The data and every script are in this folder: \code{scripts/} reruns the assessment against a
+running platform and a user's token, \code{data/} holds the logs the figures and tables are
+drawn from.
+
+\end{document}

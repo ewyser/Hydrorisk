@@ -1,0 +1,21 @@
+{
+    "times_s": {
+        "without": [
+            2.306326001,
+            2.433254948
+        ],
+        "with": [
+            4.97829759,
+            4.897564088
+        ]
+    },
+    "dropped": 25,
+    "progress_calls_per_post": 73,
+    "results": [
+        "h",
+        "v",
+        "hmax",
+        "vhmax",
+        "tmax"
+    ]
+}

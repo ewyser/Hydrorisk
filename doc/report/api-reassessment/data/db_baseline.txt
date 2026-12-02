@@ -1,0 +1,10 @@
+db_bytes | 627119807
+data_tables | 70 | 605126656
+datasets | 70
+orphan_tables | 0
+dangling_metadata | 0
+logs_rows | 1583 | 483328
+1GB
+128MB
+on
+PostgreSQL 18.0 (Postgres.app) on aarch64-apple-darwin23.6.0, compiled by Apple clang version 15.0.0 (clang-1500.3.9.4), 64-bit

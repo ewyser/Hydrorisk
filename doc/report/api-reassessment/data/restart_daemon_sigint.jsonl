@@ -1,0 +1,1 @@
+{"t": 0.1, "status": "failed", "err": "Job interrupted: the daemon stopped while it was running. Resubmit it to run its unfinished tasks.", "tasks": [["prepare", "completed", 100.0], ["execute", "in-progress", 16.13]]}

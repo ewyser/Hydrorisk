@@ -1,0 +1,4 @@
+db_bytes | 748656319
+logs_rows | 2325 | 679936
+claude2 datasets | 25 | 120725504
+orphans | 0

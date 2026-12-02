@@ -1,0 +1,10 @@
+{"t": 1796221052.4497652, "status": "submitted", "tasks": []}
+{"t": 1796221054.491392, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 25.0, "step": "get_manning executed"}]}
+{"t": 1796221056.5372858, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 0.0, "step": "executing job"}]}
+{"t": 1796221058.582127, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 36s"}]}
+{"t": 1796221064.752064, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 6.45, "step": "chckpt 2/31 | ETA 1m40s"}]}
+{"t": 1796221065.558292, "status": "aborted", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "aborted", "percent": 6.45, "step": "chckpt 2/31 | ETA 1m40s"}]}
+{"t": 1796221066.501069, "status": "pending", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "pending", "percent": null, "step": null}]}
+{"t": 1796221068.578936, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 37s"}]}
+{"t": 1796221068.949551, "status": "aborting", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 3.23, "step": "chckpt 1/31 | ETA 37s"}]}
+{"t": 1796221070.989634, "status": "aborted", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "aborted", "percent": 3.23, "step": "chckpt 1/31 | ETA 37s"}]}

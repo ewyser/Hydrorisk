@@ -1,0 +1,1369 @@
+{
+ "routes": 27,
+ "routes_tested": 27,
+ "cases": 188,
+ "passed": 188,
+ "uploads": {
+  "n": 13,
+  "ok": 13,
+  "bytes": 94830670
+ },
+ "latency": {},
+ "cold": {
+  "median_s": 0.2011,
+  "max_s": 1.8962,
+  "n": 26
+ },
+ "warm_basics": {
+  "median_s": 0.0714,
+  "max_s": 0.1411,
+  "n": 52
+ },
+ "lifecycle": {
+  "without_tc_err": "The job could not be built from its configuration: ArgumentError: general.param.tC is missing: the output times, every tC seconds or the times it lists",
+  "minimal": {
+   "id": "minimal-6trhliek",
+   "status": "completed",
+   "seconds": 119.9,
+   "results": [
+    "height_max"
+   ]
+  },
+  "lifecycle_id": "lifecycle-em4juwja",
+  "running_after_s": 57.9,
+  "pause_s": 5.4,
+  "paused_at_percent": 22.58,
+  "resumed_first_percent": 22.58,
+  "resume_running_after_s": 12.5,
+  "lifecycle_status": "completed",
+  "lifecycle_total_s": 459.9,
+  "files": {
+   "files": [
+    {
+     "name": "lifecycle_h.h5",
+     "size": 88847968
+    },
+    {
+     "name": "lifecycle_hmax.h5",
+     "size": 3606741
+    }
+   ]
+  },
+  "resubmit_completed_status": "completed",
+  "abort_id": "abort-test-4i4m8u7o",
+  "abort_s": 0.7,
+  "resubmitted_runs": true
+ },
+ "geneva": {
+  "id": "geneva-storm-n4mhi38q",
+  "status": "completed",
+  "wall_s": 1155.2,
+  "err": null,
+  "tasks": [
+   {
+    "name": "prepare",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T15:25:15",
+    "started_at": "2026-12-02T15:25:07"
+   },
+   {
+    "name": "execute",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T15:44:13",
+    "started_at": "2026-12-02T15:25:15"
+   },
+   {
+    "name": "post",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T15:44:19",
+    "started_at": "2026-12-02T15:44:13"
+   }
+  ],
+  "results": [
+   {
+    "category": "height_max",
+    "name": "Water height maxima hmax [m]",
+    "n_bands": 1,
+    "size": [
+     1016,
+     967
+    ],
+    "bands_s": 0.184,
+    "band_s": 0.3,
+    "file_s": 0.407,
+    "bytes": 3933164
+   },
+   {
+    "category": "velocity",
+    "name": "Velocity time series v(t) [m.s⁻¹]",
+    "n_bands": 35,
+    "size": [
+     1016,
+     967
+    ],
+    "bands_s": 0.122,
+    "band_s": 0.217,
+    "file_s": 1.534,
+    "bytes": 137554408
+   },
+   {
+    "category": "time_of_max",
+    "name": "Time of maximum water height tmax [s]",
+    "n_bands": 1,
+    "size": [
+     1016,
+     967
+    ],
+    "bands_s": 0.108,
+    "band_s": 0.22,
+    "file_s": 0.383,
+    "bytes": 3933164
+   },
+   {
+    "category": "height",
+    "name": "Water height time series h(t) [m]",
+    "n_bands": 35,
+    "size": [
+     1016,
+     967
+    ],
+    "bands_s": 0.109,
+    "band_s": 0.232,
+    "file_s": 1.241,
+    "bytes": 137554408
+   },
+   {
+    "category": "velocity_at_max",
+    "name": "Velocity at maximum water height v(hmax) [m.s⁻¹]",
+    "n_bands": 1,
+    "size": [
+     1016,
+     967
+    ],
+    "bands_s": 0.107,
+    "band_s": 0.237,
+    "file_s": 0.374,
+    "bytes": 3933164
+   }
+  ],
+  "job": {
+   "name": "geneva-storm",
+   "created_at": "2026-12-02T15:25:06.556",
+   "tasks": [
+    {
+     "name": "prepare",
+     "step": "done",
+     "status": "completed",
+     "percent": 100.0,
+     "detail": null,
+     "err_msg": null,
+     "completed_at": "2026-12-02T15:25:15",
+     "started_at": "2026-12-02T15:25:07"
+    },
+    {
+     "name": "execute",
+     "step": "done",
+     "status": "completed",
+     "percent": 100.0,
+     "detail": null,
+     "err_msg": null,
+     "completed_at": "2026-12-02T15:44:13",
+     "started_at": "2026-12-02T15:25:15"
+    },
+    {
+     "name": "post",
+     "step": "done",
+     "status": "completed",
+     "percent": 100.0,
+     "detail": null,
+     "err_msg": null,
+     "completed_at": "2026-12-02T15:44:19",
+     "started_at": "2026-12-02T15:44:13"
+    }
+   ],
+   "status": "completed",
+   "err_msg": null,
+   "id_hash": "geneva-storm-n4mhi38q",
+   "completed_at": "2026-12-02T15:44:19"
+  }
+ },
+ "inversion": {
+  "id": "streamflow-bed-dokogkl6",
+  "status": "completed",
+  "wall_s": 1333.2,
+  "err": null,
+  "tasks": [
+   {
+    "name": "prepare",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T15:44:35",
+    "started_at": "2026-12-02T15:44:32"
+   },
+   {
+    "name": "inverse",
+    "step": "stopped: misfit no longer decreasing · best: iteration 11 (misfit 207.9 %), velocity off by 1.0 m/s (68.6 %) · water surface off by 110.0 cm (196.3 %)",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": {
+     "best": 11,
+     "stopped": "misfit no longer decreasing",
+     "workflow": "inversion",
+     "tolerance": 0.02,
+     "iterations": [
+      {
+       "time": 1800,
+       "misfit": 27.34589422509777,
+       "steady": false,
+       "surface": 27.332220242104064,
+       "max_step": 0.14878488186315053,
+       "velocity": 0.8646777476912514,
+       "iteration": 1,
+       "memory_used": 0,
+       "surface_rms": 1.6491436996767919,
+       "velocity_rms": 1.2633611350705758
+      },
+      {
+       "time": 1800,
+       "misfit": 22.275376211812556,
+       "steady": false,
+       "surface": 22.25920257843421,
+       "max_step": 0.19254964117482132,
+       "velocity": 0.8486966183581168,
+       "iteration": 2,
+       "memory_used": 1,
+       "surface_rms": 1.6234778666109109,
+       "velocity_rms": 1.24001146781254
+      },
+      {
+       "time": 1800,
+       "misfit": 16.14246849358573,
+       "steady": false,
+       "surface": 16.12137451364405,
+       "max_step": 0.23549044283799958,
+       "velocity": 0.8249683977196579,
+       "iteration": 3,
+       "memory_used": 2,
+       "surface_rms": 1.5987646656134935,
+       "velocity_rms": 1.2053427003566295
+      },
+      {
+       "time": 1800,
+       "misfit": 11.476874344874783,
+       "steady": false,
+       "surface": 11.44996851116339,
+       "max_step": 0.3319001649140887,
+       "velocity": 0.7854080604448929,
+       "iteration": 4,
+       "memory_used": 3,
+       "surface_rms": 1.5703882734508712,
+       "velocity_rms": 1.147541984729716
+      },
+      {
+       "time": 1800,
+       "misfit": 8.363259349043764,
+       "steady": false,
+       "surface": 8.330012283853492,
+       "max_step": 0.532067732087512,
+       "velocity": 0.7449847583795681,
+       "iteration": 5,
+       "memory_used": 3,
+       "surface_rms": 1.5283015907817559,
+       "velocity_rms": 1.088480410730723
+      },
+      {
+       "time": 1800,
+       "misfit": 5.708743500105779,
+       "steady": false,
+       "surface": 5.663156865271739,
+       "max_step": 0.7302797972799908,
+       "velocity": 0.7200046314611851,
+       "iteration": 6,
+       "memory_used": 3,
+       "surface_rms": 1.473587667115543,
+       "velocity_rms": 1.0519825112738677
+      },
+      {
+       "time": 1800,
+       "misfit": 4.0332195350389695,
+       "steady": false,
+       "surface": 3.969431368533681,
+       "max_step": 0.7247441544066646,
+       "velocity": 0.7144749319050956,
+       "iteration": 7,
+       "memory_used": 3,
+       "surface_rms": 1.3994144006894593,
+       "velocity_rms": 1.0439031920981012
+      },
+      {
+       "time": 1800,
+       "misfit": 3.3472606932839173,
+       "steady": false,
+       "surface": 3.2714526023837043,
+       "max_step": 1.0773875331277623,
+       "velocity": 0.7083445624556032,
+       "iteration": 8,
+       "memory_used": 3,
+       "surface_rms": 1.31315809911585,
+       "velocity_rms": 1.0349462477025828
+      },
+      {
+       "time": 1800,
+       "misfit": 2.9967170241396155,
+       "steady": false,
+       "surface": 2.915595541224462,
+       "max_step": 1.4222879036327072,
+       "velocity": 0.6925428237735418,
+       "iteration": 9,
+       "memory_used": 3,
+       "surface_rms": 1.2200141595405756,
+       "velocity_rms": 1.011858684074675
+      },
+      {
+       "time": 1800,
+       "misfit": 2.3865708882792678,
+       "steady": false,
+       "surface": 2.2863845533815597,
+       "max_step": 0.8820583671708846,
+       "velocity": 0.6842267744251895,
+       "iteration": 10,
+       "memory_used": 3,
+       "surface_rms": 1.141709142799788,
+       "velocity_rms": 0.9997082921256636
+      },
+      {
+       "time": 1800,
+       "misfit": 2.0787884638648815,
+       "steady": false,
+       "surface": 1.9625024777362767,
+       "max_step": 0.7604740284297691,
+       "velocity": 0.685525712411058,
+       "iteration": 11,
+       "memory_used": 3,
+       "surface_rms": 1.0817206313117136,
+       "velocity_rms": 1.001606141090315
+      },
+      {
+       "time": 1800,
+       "misfit": 2.209780822805731,
+       "steady": false,
+       "surface": 2.099278002916582,
+       "max_step": 0.41349201132231883,
+       "velocity": 0.6900457603018363,
+       "iteration": 12,
+       "memory_used": 0,
+       "surface_rms": 1.046290977035103,
+       "velocity_rms": 1.0082102810130948
+      },
+      {
+       "time": 1800,
+       "misfit": 2.1644431664163273,
+       "steady": false,
+       "surface": 2.054538636022595,
+       "max_step": 0.22463782155341505,
+       "velocity": 0.6809443543614653,
+       "iteration": 13,
+       "memory_used": 0,
+       "surface_rms": 1.0441725893701244,
+       "velocity_rms": 0.9949124222787088
+      },
+      {
+       "time": 1800,
+       "misfit": 2.1269135153311374,
+       "steady": false,
+       "surface": 2.0173744315117657,
+       "max_step": 0,
+       "velocity": 0.6737666545480245,
+       "iteration": 14,
+       "memory_used": 0,
+       "surface_rms": 1.0527555355089946,
+       "velocity_rms": 0.9844252471343078
+      }
+     ],
+     "max_iterations": 30,
+     "measured_cells": 1131,
+     "observed_cells": 1625
+    },
+    "err_msg": null,
+    "completed_at": "2026-12-02T16:06:37",
+    "started_at": "2026-12-02T15:44:35"
+   },
+   {
+    "name": "post",
+    "step": "done",
+    "status": "completed",
+    "percent": 100.0,
+    "detail": null,
+    "err_msg": null,
+    "completed_at": "2026-12-02T16:06:41",
+    "started_at": "2026-12-02T16:06:37"
+   }
+  ],
+  "results": [
+   {
+    "category": "altitude",
+    "name": "Bed elevation per iteration zb [m]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 14,
+    "timestamps": [
+     {
+      "start": "2026-12-02T12:01:00",
+      "end": "2026-12-02T12:01:00"
+     },
+     {
+      "start": "2026-12-02T12:02:00",
+      "end": "2026-12-02T12:02:00"
+     },
+     {
+      "start": "2026-12-02T12:03:00",
+      "end": "2026-12-02T12:03:00"
+     },
+     {
+      "start": "2026-12-02T12:04:00",
+      "end": "2026-12-02T12:04:00"
+     },
+     {
+      "start": "2026-12-02T12:05:00",
+      "end": "2026-12-02T12:05:00"
+     },
+     {
+      "start": "2026-12-02T12:06:00",
+      "end": "2026-12-02T12:06:00"
+     },
+     {
+      "start": "2026-12-02T12:07:00",
+      "end": "2026-12-02T12:07:00"
+     },
+     {
+      "start": "2026-12-02T12:08:00",
+      "end": "2026-12-02T12:08:00"
+     },
+     {
+      "start": "2026-12-02T12:09:00",
+      "end": "2026-12-02T12:09:00"
+     },
+     {
+      "start": "2026-12-02T12:10:00",
+      "end": "2026-12-02T12:10:00"
+     },
+     {
+      "start": "2026-12-02T12:11:00",
+      "end": "2026-12-02T12:11:00"
+     },
+     {
+      "start": "2026-12-02T12:12:00",
+      "end": "2026-12-02T12:12:00"
+     },
+     {
+      "start": "2026-12-02T12:13:00",
+      "end": "2026-12-02T12:13:00"
+     },
+     {
+      "start": "2026-12-02T12:14:00",
+      "end": "2026-12-02T12:14:00"
+     }
+    ],
+    "file_s": 0.446,
+    "bytes": 6400240,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 14
+   },
+   {
+    "category": "altitude",
+    "name": "Recovered bed elevation zb, iteration 11, misfit 207.9 % [m]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 1,
+    "timestamps": [
+     {
+      "start": "",
+      "end": ""
+     }
+    ],
+    "file_s": 0.436,
+    "bytes": 457662,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 1
+   },
+   {
+    "category": "velocity_misfit",
+    "name": "Velocity misfit per iteration |U - U*| [m.s⁻¹]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 14,
+    "timestamps": [
+     {
+      "start": "2026-12-02T12:01:00",
+      "end": "2026-12-02T12:01:00"
+     },
+     {
+      "start": "2026-12-02T12:02:00",
+      "end": "2026-12-02T12:02:00"
+     },
+     {
+      "start": "2026-12-02T12:03:00",
+      "end": "2026-12-02T12:03:00"
+     },
+     {
+      "start": "2026-12-02T12:04:00",
+      "end": "2026-12-02T12:04:00"
+     },
+     {
+      "start": "2026-12-02T12:05:00",
+      "end": "2026-12-02T12:05:00"
+     },
+     {
+      "start": "2026-12-02T12:06:00",
+      "end": "2026-12-02T12:06:00"
+     },
+     {
+      "start": "2026-12-02T12:07:00",
+      "end": "2026-12-02T12:07:00"
+     },
+     {
+      "start": "2026-12-02T12:08:00",
+      "end": "2026-12-02T12:08:00"
+     },
+     {
+      "start": "2026-12-02T12:09:00",
+      "end": "2026-12-02T12:09:00"
+     },
+     {
+      "start": "2026-12-02T12:10:00",
+      "end": "2026-12-02T12:10:00"
+     },
+     {
+      "start": "2026-12-02T12:11:00",
+      "end": "2026-12-02T12:11:00"
+     },
+     {
+      "start": "2026-12-02T12:12:00",
+      "end": "2026-12-02T12:12:00"
+     },
+     {
+      "start": "2026-12-02T12:13:00",
+      "end": "2026-12-02T12:13:00"
+     },
+     {
+      "start": "2026-12-02T12:14:00",
+      "end": "2026-12-02T12:14:00"
+     }
+    ],
+    "file_s": 0.406,
+    "bytes": 6400240,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 14
+   },
+   {
+    "category": "velocity",
+    "name": "Velocity time series v(t) [m.s⁻¹]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 14,
+    "timestamps": [
+     {
+      "start": "2026-12-02T12:01:00",
+      "end": "2026-12-02T12:01:00"
+     },
+     {
+      "start": "2026-12-02T12:02:00",
+      "end": "2026-12-02T12:02:00"
+     },
+     {
+      "start": "2026-12-02T12:03:00",
+      "end": "2026-12-02T12:03:00"
+     },
+     {
+      "start": "2026-12-02T12:04:00",
+      "end": "2026-12-02T12:04:00"
+     },
+     {
+      "start": "2026-12-02T12:05:00",
+      "end": "2026-12-02T12:05:00"
+     },
+     {
+      "start": "2026-12-02T12:06:00",
+      "end": "2026-12-02T12:06:00"
+     },
+     {
+      "start": "2026-12-02T12:07:00",
+      "end": "2026-12-02T12:07:00"
+     },
+     {
+      "start": "2026-12-02T12:08:00",
+      "end": "2026-12-02T12:08:00"
+     },
+     {
+      "start": "2026-12-02T12:09:00",
+      "end": "2026-12-02T12:09:00"
+     },
+     {
+      "start": "2026-12-02T12:10:00",
+      "end": "2026-12-02T12:10:00"
+     },
+     {
+      "start": "2026-12-02T12:11:00",
+      "end": "2026-12-02T12:11:00"
+     },
+     {
+      "start": "2026-12-02T12:12:00",
+      "end": "2026-12-02T12:12:00"
+     },
+     {
+      "start": "2026-12-02T12:13:00",
+      "end": "2026-12-02T12:13:00"
+     },
+     {
+      "start": "2026-12-02T12:14:00",
+      "end": "2026-12-02T12:14:00"
+     }
+    ],
+    "file_s": 0.427,
+    "bytes": 6400240,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 14
+   },
+   {
+    "category": "velocity_x",
+    "name": "Velocity (x-component) time series ux(t) [m.s⁻¹]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 14,
+    "timestamps": [
+     {
+      "start": "2026-12-02T12:01:00",
+      "end": "2026-12-02T12:01:00"
+     },
+     {
+      "start": "2026-12-02T12:02:00",
+      "end": "2026-12-02T12:02:00"
+     },
+     {
+      "start": "2026-12-02T12:03:00",
+      "end": "2026-12-02T12:03:00"
+     },
+     {
+      "start": "2026-12-02T12:04:00",
+      "end": "2026-12-02T12:04:00"
+     },
+     {
+      "start": "2026-12-02T12:05:00",
+      "end": "2026-12-02T12:05:00"
+     },
+     {
+      "start": "2026-12-02T12:06:00",
+      "end": "2026-12-02T12:06:00"
+     },
+     {
+      "start": "2026-12-02T12:07:00",
+      "end": "2026-12-02T12:07:00"
+     },
+     {
+      "start": "2026-12-02T12:08:00",
+      "end": "2026-12-02T12:08:00"
+     },
+     {
+      "start": "2026-12-02T12:09:00",
+      "end": "2026-12-02T12:09:00"
+     },
+     {
+      "start": "2026-12-02T12:10:00",
+      "end": "2026-12-02T12:10:00"
+     },
+     {
+      "start": "2026-12-02T12:11:00",
+      "end": "2026-12-02T12:11:00"
+     },
+     {
+      "start": "2026-12-02T12:12:00",
+      "end": "2026-12-02T12:12:00"
+     },
+     {
+      "start": "2026-12-02T12:13:00",
+      "end": "2026-12-02T12:13:00"
+     },
+     {
+      "start": "2026-12-02T12:14:00",
+      "end": "2026-12-02T12:14:00"
+     }
+    ],
+    "file_s": 0.395,
+    "bytes": 6400240,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 14
+   },
+   {
+    "category": "height",
+    "name": "Water height time series h(t) [m]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 14,
+    "timestamps": [
+     {
+      "start": "2026-12-02T12:01:00",
+      "end": "2026-12-02T12:01:00"
+     },
+     {
+      "start": "2026-12-02T12:02:00",
+      "end": "2026-12-02T12:02:00"
+     },
+     {
+      "start": "2026-12-02T12:03:00",
+      "end": "2026-12-02T12:03:00"
+     },
+     {
+      "start": "2026-12-02T12:04:00",
+      "end": "2026-12-02T12:04:00"
+     },
+     {
+      "start": "2026-12-02T12:05:00",
+      "end": "2026-12-02T12:05:00"
+     },
+     {
+      "start": "2026-12-02T12:06:00",
+      "end": "2026-12-02T12:06:00"
+     },
+     {
+      "start": "2026-12-02T12:07:00",
+      "end": "2026-12-02T12:07:00"
+     },
+     {
+      "start": "2026-12-02T12:08:00",
+      "end": "2026-12-02T12:08:00"
+     },
+     {
+      "start": "2026-12-02T12:09:00",
+      "end": "2026-12-02T12:09:00"
+     },
+     {
+      "start": "2026-12-02T12:10:00",
+      "end": "2026-12-02T12:10:00"
+     },
+     {
+      "start": "2026-12-02T12:11:00",
+      "end": "2026-12-02T12:11:00"
+     },
+     {
+      "start": "2026-12-02T12:12:00",
+      "end": "2026-12-02T12:12:00"
+     },
+     {
+      "start": "2026-12-02T12:13:00",
+      "end": "2026-12-02T12:13:00"
+     },
+     {
+      "start": "2026-12-02T12:14:00",
+      "end": "2026-12-02T12:14:00"
+     }
+    ],
+    "file_s": 0.425,
+    "bytes": 6400240,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 14
+   },
+   {
+    "category": "velocity_y",
+    "name": "Velocity (y-component) time series uy(t) [m.s⁻¹]",
+    "format": "raster",
+    "usage": "simulation",
+    "n_bands": 14,
+    "timestamps": [
+     {
+      "start": "2026-12-02T12:01:00",
+      "end": "2026-12-02T12:01:00"
+     },
+     {
+      "start": "2026-12-02T12:02:00",
+      "end": "2026-12-02T12:02:00"
+     },
+     {
+      "start": "2026-12-02T12:03:00",
+      "end": "2026-12-02T12:03:00"
+     },
+     {
+      "start": "2026-12-02T12:04:00",
+      "end": "2026-12-02T12:04:00"
+     },
+     {
+      "start": "2026-12-02T12:05:00",
+      "end": "2026-12-02T12:05:00"
+     },
+     {
+      "start": "2026-12-02T12:06:00",
+      "end": "2026-12-02T12:06:00"
+     },
+     {
+      "start": "2026-12-02T12:07:00",
+      "end": "2026-12-02T12:07:00"
+     },
+     {
+      "start": "2026-12-02T12:08:00",
+      "end": "2026-12-02T12:08:00"
+     },
+     {
+      "start": "2026-12-02T12:09:00",
+      "end": "2026-12-02T12:09:00"
+     },
+     {
+      "start": "2026-12-02T12:10:00",
+      "end": "2026-12-02T12:10:00"
+     },
+     {
+      "start": "2026-12-02T12:11:00",
+      "end": "2026-12-02T12:11:00"
+     },
+     {
+      "start": "2026-12-02T12:12:00",
+      "end": "2026-12-02T12:12:00"
+     },
+     {
+      "start": "2026-12-02T12:13:00",
+      "end": "2026-12-02T12:13:00"
+     },
+     {
+      "start": "2026-12-02T12:14:00",
+      "end": "2026-12-02T12:14:00"
+     }
+    ],
+    "file_s": 0.501,
+    "bytes": 6400240,
+    "size": [
+     228,
+     501
+    ],
+    "bands": 14
+   }
+  ],
+  "job": {
+   "name": "streamflow-bed",
+   "created_at": "2026-12-02T15:44:31.186",
+   "tasks": [
+    {
+     "name": "prepare",
+     "step": "done",
+     "status": "completed",
+     "percent": 100.0,
+     "detail": null,
+     "err_msg": null,
+     "completed_at": "2026-12-02T15:44:35",
+     "started_at": "2026-12-02T15:44:32"
+    },
+    {
+     "name": "inverse",
+     "step": "stopped: misfit no longer decreasing · best: iteration 11 (misfit 207.9 %), velocity off by 1.0 m/s (68.6 %) · water surface off by 110.0 cm (196.3 %)",
+     "status": "completed",
+     "percent": 100.0,
+     "detail": {
+      "best": 11,
+      "stopped": "misfit no longer decreasing",
+      "workflow": "inversion",
+      "tolerance": 0.02,
+      "iterations": [
+       {
+        "time": 1800,
+        "misfit": 27.34589422509777,
+        "steady": false,
+        "surface": 27.332220242104064,
+        "max_step": 0.14878488186315053,
+        "velocity": 0.8646777476912514,
+        "iteration": 1,
+        "memory_used": 0,
+        "surface_rms": 1.6491436996767919,
+        "velocity_rms": 1.2633611350705758
+       },
+       {
+        "time": 1800,
+        "misfit": 22.275376211812556,
+        "steady": false,
+        "surface": 22.25920257843421,
+        "max_step": 0.19254964117482132,
+        "velocity": 0.8486966183581168,
+        "iteration": 2,
+        "memory_used": 1,
+        "surface_rms": 1.6234778666109109,
+        "velocity_rms": 1.24001146781254
+       },
+       {
+        "time": 1800,
+        "misfit": 16.14246849358573,
+        "steady": false,
+        "surface": 16.12137451364405,
+        "max_step": 0.23549044283799958,
+        "velocity": 0.8249683977196579,
+        "iteration": 3,
+        "memory_used": 2,
+        "surface_rms": 1.5987646656134935,
+        "velocity_rms": 1.2053427003566295
+       },
+       {
+        "time": 1800,
+        "misfit": 11.476874344874783,
+        "steady": false,
+        "surface": 11.44996851116339,
+        "max_step": 0.3319001649140887,
+        "velocity": 0.7854080604448929,
+        "iteration": 4,
+        "memory_used": 3,
+        "surface_rms": 1.5703882734508712,
+        "velocity_rms": 1.147541984729716
+       },
+       {
+        "time": 1800,
+        "misfit": 8.363259349043764,
+        "steady": false,
+        "surface": 8.330012283853492,
+        "max_step": 0.532067732087512,
+        "velocity": 0.7449847583795681,
+        "iteration": 5,
+        "memory_used": 3,
+        "surface_rms": 1.5283015907817559,
+        "velocity_rms": 1.088480410730723
+       },
+       {
+        "time": 1800,
+        "misfit": 5.708743500105779,
+        "steady": false,
+        "surface": 5.663156865271739,
+        "max_step": 0.7302797972799908,
+        "velocity": 0.7200046314611851,
+        "iteration": 6,
+        "memory_used": 3,
+        "surface_rms": 1.473587667115543,
+        "velocity_rms": 1.0519825112738677
+       },
+       {
+        "time": 1800,
+        "misfit": 4.0332195350389695,
+        "steady": false,
+        "surface": 3.969431368533681,
+        "max_step": 0.7247441544066646,
+        "velocity": 0.7144749319050956,
+        "iteration": 7,
+        "memory_used": 3,
+        "surface_rms": 1.3994144006894593,
+        "velocity_rms": 1.0439031920981012
+       },
+       {
+        "time": 1800,
+        "misfit": 3.3472606932839173,
+        "steady": false,
+        "surface": 3.2714526023837043,
+        "max_step": 1.0773875331277623,
+        "velocity": 0.7083445624556032,
+        "iteration": 8,
+        "memory_used": 3,
+        "surface_rms": 1.31315809911585,
+        "velocity_rms": 1.0349462477025828
+       },
+       {
+        "time": 1800,
+        "misfit": 2.9967170241396155,
+        "steady": false,
+        "surface": 2.915595541224462,
+        "max_step": 1.4222879036327072,
+        "velocity": 0.6925428237735418,
+        "iteration": 9,
+        "memory_used": 3,
+        "surface_rms": 1.2200141595405756,
+        "velocity_rms": 1.011858684074675
+       },
+       {
+        "time": 1800,
+        "misfit": 2.3865708882792678,
+        "steady": false,
+        "surface": 2.2863845533815597,
+        "max_step": 0.8820583671708846,
+        "velocity": 0.6842267744251895,
+        "iteration": 10,
+        "memory_used": 3,
+        "surface_rms": 1.141709142799788,
+        "velocity_rms": 0.9997082921256636
+       },
+       {
+        "time": 1800,
+        "misfit": 2.0787884638648815,
+        "steady": false,
+        "surface": 1.9625024777362767,
+        "max_step": 0.7604740284297691,
+        "velocity": 0.685525712411058,
+        "iteration": 11,
+        "memory_used": 3,
+        "surface_rms": 1.0817206313117136,
+        "velocity_rms": 1.001606141090315
+       },
+       {
+        "time": 1800,
+        "misfit": 2.209780822805731,
+        "steady": false,
+        "surface": 2.099278002916582,
+        "max_step": 0.41349201132231883,
+        "velocity": 0.6900457603018363,
+        "iteration": 12,
+        "memory_used": 0,
+        "surface_rms": 1.046290977035103,
+        "velocity_rms": 1.0082102810130948
+       },
+       {
+        "time": 1800,
+        "misfit": 2.1644431664163273,
+        "steady": false,
+        "surface": 2.054538636022595,
+        "max_step": 0.22463782155341505,
+        "velocity": 0.6809443543614653,
+        "iteration": 13,
+        "memory_used": 0,
+        "surface_rms": 1.0441725893701244,
+        "velocity_rms": 0.9949124222787088
+       },
+       {
+        "time": 1800,
+        "misfit": 2.1269135153311374,
+        "steady": false,
+        "surface": 2.0173744315117657,
+        "max_step": 0,
+        "velocity": 0.6737666545480245,
+        "iteration": 14,
+        "memory_used": 0,
+        "surface_rms": 1.0527555355089946,
+        "velocity_rms": 0.9844252471343078
+       }
+      ],
+      "max_iterations": 30,
+      "measured_cells": 1131,
+      "observed_cells": 1625
+     },
+     "err_msg": null,
+     "completed_at": "2026-12-02T16:06:37",
+     "started_at": "2026-12-02T15:44:35"
+    },
+    {
+     "name": "post",
+     "step": "done",
+     "status": "completed",
+     "percent": 100.0,
+     "detail": null,
+     "err_msg": null,
+     "completed_at": "2026-12-02T16:06:41",
+     "started_at": "2026-12-02T16:06:37"
+    }
+   ],
+   "status": "completed",
+   "err_msg": null,
+   "id_hash": "streamflow-bed-dokogkl6",
+   "completed_at": "2026-12-02T16:06:42"
+  }
+ },
+ "dataset_reads": [
+  {
+   "name": "manning",
+   "format": "table",
+   "category": "manning",
+   "table": "table_bd4f8991_fd4f_48ef_a2b3_1507a7e82478",
+   "n_bands": 0,
+   "download_s": 0.53,
+   "same_as_source": true
+  },
+  {
+   "name": "altimetry",
+   "format": "raster",
+   "category": "altitude",
+   "table": "raster_3c3abea0_2f1c_4df6_a26c_cfc3fb9b639b",
+   "n_bands": 0,
+   "download_s": 2.104,
+   "bytes": 457680,
+   "same_as_source": true,
+   "note": "stored without nodata: (257, 501) -> (228, 501), cells kept as the source, 0 filled"
+  },
+  {
+   "name": "dem",
+   "format": "raster",
+   "category": "altitude",
+   "table": "raster_8696fc6d_7c76_41b2_9e71_602be40eee1f",
+   "n_bands": 0,
+   "download_s": 0.367,
+   "bytes": 3933182,
+   "same_as_source": true,
+   "note": "stored without nodata: (1016, 970) -> (1016, 967), cells kept as the source, 0 filled"
+  },
+  {
+   "name": "landuse",
+   "format": "raster",
+   "category": "landuse",
+   "table": "raster_6c0cdd34_c0cc_4101_853f_3815524a5bfe",
+   "n_bands": 0,
+   "download_s": 0.39,
+   "bytes": 3945356,
+   "same_as_source": true,
+   "note": "1016x970x1 Float32"
+  },
+  {
+   "name": "drains",
+   "format": "vector",
+   "category": "point",
+   "table": "vector_f7eee3f1_0714_4059_93a7_8c958583ebca",
+   "n_bands": 0,
+   "download_s": 0.665,
+   "features": 2,
+   "same_as_source": true
+  },
+  {
+   "name": "flux_input",
+   "format": "vector",
+   "category": "point",
+   "table": "vector_fa3dfd08_bca2_4374_8a3a_3d8f3c2d0323",
+   "n_bands": 0,
+   "download_s": 0.147,
+   "features": 1,
+   "same_as_source": true
+  },
+  {
+   "name": "observed_water_surface",
+   "format": "raster",
+   "category": "water_surface",
+   "table": "raster_4ddbfcde_e52e_4153_80f3_bfebfa3bfb76",
+   "n_bands": 0,
+   "download_s": 0.351,
+   "bytes": 254902,
+   "same_as_source": true,
+   "note": "170x374x1 Float32"
+  },
+  {
+   "name": "CHCPC_00005_20240624235500_20240626020000",
+   "format": "raster",
+   "category": "precipitation",
+   "table": "raster_209e2e26_0c3e_493a_866f_4a4157d4bf55",
+   "n_bands": 312
+  },
+  {
+   "name": "hyetogram",
+   "format": "table",
+   "category": "precipitation",
+   "table": "table_4ddb5051_44e3_4179_9bcd_aa7105e56d17",
+   "n_bands": 0,
+   "download_s": 0.264,
+   "same_as_source": true
+  },
+  {
+   "name": "infiltration",
+   "format": "table",
+   "category": "infiltration",
+   "table": "table_ad2327f6_0e64_4835_abfb_20bac8d27bd4",
+   "n_bands": 0,
+   "download_s": 0.15,
+   "same_as_source": true
+  },
+  {
+   "name": "reference_uy_cropped",
+   "format": "raster",
+   "category": "velocity_y",
+   "table": "raster_ab14ae0e_4c16_41dd_b8cb_be42e43e0530",
+   "n_bands": 0,
+   "download_s": 0.487,
+   "bytes": 254878,
+   "same_as_source": true,
+   "note": "170x374x1 Float32"
+  },
+  {
+   "name": "sewers",
+   "format": "vector",
+   "category": "link",
+   "table": "vector_8296476d_a781_4208_a13d_38daf0cfb988",
+   "n_bands": 0,
+   "download_s": 0.221,
+   "features": 11,
+   "same_as_source": true
+  },
+  {
+   "name": "reference_ux_cropped",
+   "format": "raster",
+   "category": "velocity_x",
+   "table": "raster_427d7e2e_fda8_4925_8a17_d762c9c40ddd",
+   "n_bands": 0,
+   "download_s": 0.37,
+   "bytes": 254878,
+   "same_as_source": true,
+   "note": "170x374x1 Float32"
+  },
+  {
+   "name": "CHCPC_00005_20240624235500_20240626020000",
+   "format": "raster series",
+   "n_bands": 312,
+   "download_s": 5.084,
+   "bytes": 567098574
+  }
+ ],
+ "geneva_rain": {
+  "x": 2500019.0,
+  "y": 1112965.0,
+  "row": 367,
+  "col": 244,
+  "end": [
+   "2024-06-25T16:55:00",
+   "2024-06-25T17:00:00",
+   "2024-06-25T17:05:00",
+   "2024-06-25T17:10:00",
+   "2024-06-25T17:15:00",
+   "2024-06-25T17:20:00",
+   "2024-06-25T17:25:00",
+   "2024-06-25T17:30:00",
+   "2024-06-25T17:35:00",
+   "2024-06-25T17:40:00",
+   "2024-06-25T17:45:00",
+   "2024-06-25T17:50:00",
+   "2024-06-25T17:55:00",
+   "2024-06-25T18:00:00",
+   "2024-06-25T18:05:00",
+   "2024-06-25T18:10:00",
+   "2024-06-25T18:15:00",
+   "2024-06-25T18:20:00",
+   "2024-06-25T18:25:00",
+   "2024-06-25T18:30:00",
+   "2024-06-25T18:35:00",
+   "2024-06-25T18:40:00",
+   "2024-06-25T18:45:00",
+   "2024-06-25T18:50:00",
+   "2024-06-25T18:55:00",
+   "2024-06-25T19:00:00",
+   "2024-06-25T19:05:00",
+   "2024-06-25T19:10:00",
+   "2024-06-25T19:15:00",
+   "2024-06-25T19:20:00",
+   "2024-06-25T19:25:00",
+   "2024-06-25T19:30:00",
+   "2024-06-25T19:35:00",
+   "2024-06-25T19:40:00"
+  ],
+  "mm_h": [
+   0.12999999523162842,
+   0.11999999731779099,
+   0.6100000143051147,
+   1.2699999809265137,
+   2.0299999713897705,
+   2.9000000953674316,
+   4.099999904632568,
+   3.7899999618530273,
+   2.759999990463257,
+   1.6399999856948853,
+   1.100000023841858,
+   0.75,
+   1.0099999904632568,
+   1.2200000286102295,
+   1.190000057220459,
+   1.2999999523162842,
+   2.5999999046325684,
+   3.390000104904175,
+   2.5999999046325684,
+   2.4200000762939453,
+   1.4299999475479126,
+   1.059999942779541,
+   0.8799999952316284,
+   1.3799999952316284,
+   2.2200000286102295,
+   1.3300000429153442,
+   0.9100000262260437,
+   0.9300000071525574,
+   0.7400000095367432,
+   0.8299999833106995,
+   0.7799999713897705,
+   0.4699999988079071,
+   0.10000000149011612,
+   0.0
+  ]
+ },
+ "evidence": [],
+ "durations": {
+  "abort-test-4i4m8u7o": {
+   "tasks": {
+    "prepare": 2.0
+   },
+   "total_s": 18.5
+  },
+  "busy-0uoeuftb": {
+   "tasks": {
+    "prepare": 2.0,
+    "execute": 19.1,
+    "post": 23.2
+   },
+   "total_s": 23.2
+  },
+  "geneva-storm-n4mhi38q": {
+   "tasks": {
+    "prepare": 8.2,
+    "execute": 1138.2,
+    "post": 4.1
+   },
+   "total_s": 1154.5
+  },
+  "lifecycle-em4juwja": {
+   "tasks": {
+    "prepare": 6.1,
+    "execute": 443.2,
+    "post": 8.2
+   },
+   "total_s": 462.2
+  },
+  "minimal-6trhliek": {
+   "tasks": {
+    "prepare": 22.5,
+    "execute": 49.2,
+    "post": 4.2
+   },
+   "total_s": 119.1
+  },
+  "resubmit-results-rglf5fpw": {
+   "tasks": {
+    "prepare": 2.1,
+    "execute": 8.3,
+    "post": 12.4
+   },
+   "total_s": 14.8
+  },
+  "streamflow-bed-dokogkl6": {
+   "tasks": {
+    "prepare": 2.0,
+    "inverse": 1320.4,
+    "post": 6.1
+   },
+   "total_s": 1332.6
+  },
+  "without-tc-2prdkv2y": {
+   "tasks": {},
+   "total_s": 4.2
+  }
+ },
+ "failed_checks": []
+}

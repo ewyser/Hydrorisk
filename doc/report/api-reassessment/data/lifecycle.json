@@ -1,0 +1,35 @@
+{
+ "without_tc_err": "The job could not be built from its configuration: ArgumentError: general.param.tC is missing: the output times, every tC seconds or the times it lists",
+ "minimal": {
+  "id": "minimal-6trhliek",
+  "status": "completed",
+  "seconds": 119.9,
+  "results": [
+   "height_max"
+  ]
+ },
+ "lifecycle_id": "lifecycle-em4juwja",
+ "running_after_s": 57.9,
+ "pause_s": 5.4,
+ "paused_at_percent": 22.58,
+ "resumed_first_percent": 22.58,
+ "resume_running_after_s": 12.5,
+ "lifecycle_status": "completed",
+ "lifecycle_total_s": 459.9,
+ "files": {
+  "files": [
+   {
+    "name": "lifecycle_h.h5",
+    "size": 88847968
+   },
+   {
+    "name": "lifecycle_hmax.h5",
+    "size": 3606741
+   }
+  ]
+ },
+ "resubmit_completed_status": "completed",
+ "abort_id": "abort-test-4i4m8u7o",
+ "abort_s": 0.7,
+ "resubmitted_runs": true
+}

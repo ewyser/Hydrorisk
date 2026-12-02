@@ -1,0 +1,20 @@
+{
+    "cells": 62878208,
+    "progress_calls": 15,
+    "dropped": 5,
+    "threads": 8,
+    "max_rss_GB": 5.940404224,
+    "bands": 15,
+    "per_band_s": 2.5196037798,
+    "results": [
+        "h",
+        "v",
+        "hmax",
+        "vhmax",
+        "tmax"
+    ],
+    "post_s": 37.794056697,
+    "items": 6,
+    "stored_MB": 112.009216,
+    "write_tiled_s": 24.170463476
+}

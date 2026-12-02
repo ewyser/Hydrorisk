@@ -1,0 +1,2 @@
+{"t": 0.1, "status": "running", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "in-progress", 35.48]]}
+{"t": 2.2, "status": "failed", "err": "Worker process 2 crashed during job execution", "tasks": [["prepare", "completed", 100.0], ["execute", "in-progress", 35.48]]}

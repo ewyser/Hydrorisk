@@ -1,0 +1,6 @@
+{"t": 1796224060.997449, "status": "submitted", "tasks": []}
+{"t": 1796224063.022537, "status": "running", "tasks": [{"name": "prepare", "status": "in-progress", "percent": 37.5, "step": "get_infiltration_depth executed"}]}
+{"t": 1796224065.070068, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 0.0, "step": "executing job"}]}
+{"t": 1796224071.8710651, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 50.0, "step": "chckpt 1/2 | ETA 1s"}]}
+{"t": 1796224082.1539462, "status": "running", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "in-progress", "percent": 100.0, "step": "chckpt 2/2 | ETA 0s"}]}
+{"t": 1796224084.193461, "status": "completed", "tasks": [{"name": "prepare", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "execute", "status": "completed", "percent": 100.0, "step": "done"}, {"name": "post", "status": "completed", "percent": 100.0, "step": "done"}]}

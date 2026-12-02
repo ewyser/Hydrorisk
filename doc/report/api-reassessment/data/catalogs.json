@@ -1,0 +1,910 @@
+{
+ "assimilation_catalog": {
+  "file": {},
+  "folder": {
+   "CPC": {
+    "ext": "h5",
+    "format": "raster",
+    "product": "CPC",
+    "category": "precipitation",
+    "structure": {
+     "data": [
+      "dataset1",
+      "data1",
+      "data"
+     ],
+     "attrs_date": {
+      "enddate": [
+       "dataset1",
+       "what"
+      ],
+      "startdate": [
+       "dataset1",
+       "what"
+      ]
+     },
+     "attrs_time": {
+      "endtime": [
+       "dataset1",
+       "what"
+      ],
+      "starttime": [
+       "dataset1",
+       "what"
+      ]
+     },
+     "attrs_coords": [
+      "where"
+     ],
+     "attrs_prodname": [
+      "dataset1",
+      "data1",
+      "what"
+     ]
+    },
+    "projection": {
+     "source": "4326",
+     "target": "2056"
+    }
+   },
+   "INCA": {
+    "ext": "nc",
+    "format": "raster",
+    "product": "INCA",
+    "category": "precipitation",
+    "projection": {
+     "source": 21781,
+     "target": 2056
+    }
+   },
+   "PRECIP": {
+    "ext": "h5",
+    "format": "raster",
+    "product": "PRECIP",
+    "category": "precipitation",
+    "structure": {
+     "data": [
+      "dataset1",
+      "data1",
+      "data"
+     ],
+     "attrs_date": {
+      "enddate": [
+       "dataset1",
+       "what"
+      ],
+      "startdate": [
+       "dataset1",
+       "what"
+      ]
+     },
+     "attrs_time": {
+      "endtime": [
+       "dataset1",
+       "what"
+      ],
+      "starttime": [
+       "dataset1",
+       "what"
+      ]
+     },
+     "attrs_coords": [
+      "where"
+     ],
+     "attrs_prodname": [
+      "dataset1",
+      "data1",
+      "what"
+     ]
+    },
+    "projection": {
+     "source": "4326",
+     "target": "2056"
+    }
+   }
+  }
+ },
+ "export_catalog": {
+  "h": {
+   "desc": "Water height time series h(t) [m]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "height"
+  },
+  "q": {
+   "desc": "Discharge time series q(t) [m\u00b2.s\u207b\u00b9]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "discharge"
+  },
+  "v": {
+   "desc": "Velocity time series v(t) [m.s\u207b\u00b9]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "velocity"
+  },
+  "St": {
+   "desc": "Infiltration time series St [m]",
+   "kind": "timeseries",
+   "field": "St",
+   "usage": "simulation",
+   "category": "infiltration_depth"
+  },
+  "qx": {
+   "desc": "Discharge (x-component) time series qx(t) [m\u00b2.s\u207b\u00b9]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "discharge_x"
+  },
+  "qy": {
+   "desc": "Discharge (y-component) time series qy(t) [m\u00b2.s\u207b\u00b9]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "discharge_y"
+  },
+  "ux": {
+   "desc": "Velocity (x-component) time series ux(t) [m.s\u207b\u00b9]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "velocity_x"
+  },
+  "uy": {
+   "desc": "Velocity (y-component) time series uy(t) [m.s\u207b\u00b9]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "velocity_y"
+  },
+  "dir": {
+   "desc": "Flow direction time series dir(t) [\u00b0]",
+   "kind": "timeseries",
+   "field": "U",
+   "usage": "simulation",
+   "category": "flow_direction"
+  },
+  "Qmax": {
+   "desc": "Discharge maxima Qmax [m\u00b2.s\u207b\u00b9]",
+   "kind": "maxima",
+   "field": "Qmax",
+   "usage": "simulation",
+   "category": "discharge_max"
+  },
+  "hmax": {
+   "desc": "Water height maxima hmax [m]",
+   "kind": "maxima",
+   "field": "Umax",
+   "usage": "simulation",
+   "category": "height_max"
+  },
+  "tmax": {
+   "desc": "Time of maximum water height tmax [s]",
+   "kind": "maxima",
+   "field": "tmax",
+   "usage": "simulation",
+   "category": "time_of_max"
+  },
+  "qhmax": {
+   "desc": "Discharge at maximum water height q(hmax) [m\u00b2.s\u207b\u00b9]",
+   "kind": "maxima",
+   "field": "Umax",
+   "usage": "simulation",
+   "category": "discharge_at_max"
+  },
+  "vhmax": {
+   "desc": "Velocity at maximum water height v(hmax) [m.s\u207b\u00b9]",
+   "kind": "maxima",
+   "field": "Umax",
+   "usage": "simulation",
+   "category": "velocity_at_max"
+  },
+  "qxhmax": {
+   "desc": "Discharge (x-component) at maximum water height qx(hmax) [m\u00b2.s\u207b\u00b9]",
+   "kind": "maxima",
+   "field": "Umax",
+   "usage": "simulation",
+   "category": "discharge_x_at_max"
+  },
+  "qyhmax": {
+   "desc": "Discharge (y-component) at maximum water height qy(hmax) [m\u00b2.s\u207b\u00b9]",
+   "kind": "maxima",
+   "field": "Umax",
+   "usage": "simulation",
+   "category": "discharge_y_at_max"
+  },
+  "dirhmax": {
+   "desc": "Flow direction at maximum water height dir(hmax) [\u00b0]",
+   "kind": "maxima",
+   "field": "Umax",
+   "usage": "simulation",
+   "category": "flow_direction_at_max"
+  }
+ },
+ "job_catalog": {
+  "tasks": [
+   "prepare",
+   "execute",
+   "post"
+  ],
+  "status": {
+   "status_icons": {
+    "failed": {
+     "icon": "\u2717",
+     "color": "red"
+    },
+    "paused": {
+     "icon": "\u23f8",
+     "color": "blue"
+    },
+    "aborted": {
+     "icon": "\u2717",
+     "color": "red"
+    },
+    "fetched": {
+     "icon": "\u25cb",
+     "color": "orange"
+    },
+    "pausing": {
+     "icon": "\u23f8",
+     "color": "orange"
+    },
+    "pending": {
+     "icon": "\u25cb",
+     "color": "orange"
+    },
+    "resumed": {
+     "icon": "\u25b6",
+     "color": "orange"
+    },
+    "running": {
+     "icon": "\u27f3",
+     "color": "orange"
+    },
+    "unknown": {
+     "icon": "?",
+     "color": "gray"
+    },
+    "aborting": {
+     "icon": "\u25a0",
+     "color": "orange"
+    },
+    "completed": {
+     "icon": "\u2713",
+     "color": "green"
+    },
+    "submitted": {
+     "icon": "\u25cb",
+     "color": "orange"
+    },
+    "in-progress": {
+     "icon": "\u27f3",
+     "color": "orange"
+    },
+    "resubmitted": {
+     "icon": "\u25cb",
+     "color": "orange"
+    }
+   },
+   "active_statuses": [
+    "running",
+    "in-progress",
+    "aborting",
+    "pausing"
+   ],
+   "terminal_statuses": [
+    "completed",
+    "failed",
+    "aborted"
+   ]
+  },
+  "save_as": {
+   "default": "db",
+   "options": {
+    "db": "in the database, as datasets: listed in Results, loaded in QGIS, inputs of other jobs",
+    "file": "as HDF5 files on the server, one per result: downloaded from Results"
+   }
+  },
+  "templates": {
+   "inversion": {
+    "job": {
+     "name": "my-inversion",
+     "workflow": "inversion"
+    },
+    "dest": {
+     "final": "output.h5",
+     "initial": "input.h5"
+    },
+    "save": {
+     "as": "db"
+    },
+    "source": {
+     "from": {
+      "db": {}
+     },
+     "extent": {
+      "temporal": {
+       "date": {
+        "end": "2026-12-02",
+        "start": "2026-12-02",
+        "format": "yyyy-mm-dd"
+       },
+       "time": {
+        "end": "01:00:00",
+        "start": "00:00:00",
+        "format": "HH:MM:SS"
+       }
+      }
+     },
+     "inputs": {
+      "point": {
+       "id": "<point data_table>"
+      },
+      "altitude": {
+       "id": "<altitude data_table>"
+      }
+     },
+     "observations": {
+      "velocity_x": {
+       "id": "<velocity_x data_table>"
+      },
+      "velocity_y": {
+       "id": "<velocity_y data_table>"
+      }
+     }
+    },
+    "general": {
+     "instr": {
+      "save": {
+       "cond": true,
+       "what": [
+        "U",
+        "Umax"
+       ],
+       "deflate": 3
+      },
+      "time": {
+       "vmax": 10,
+       "adapt": true,
+       "\u03f5dry": 1e-08
+      },
+      "dtype": 32,
+      "solver": {
+       "ad": 0,
+       "cF": 3,
+       "fct": false,
+       "cadv": "full",
+       "hmin": 0.001,
+       "rheo": "newtonian",
+       "dtmax": 5,
+       "state": "CN",
+       "scheme": "collocated",
+       "update": "split"
+      },
+      "backend": {
+       "select": "device",
+       "distributed": false
+      },
+      "physics": {
+       "g": 9.81
+      },
+      "verbose": false
+     },
+     "inverse": {
+      "leg": 30,
+      "alpha": 0.85,
+      "memory": 3,
+      "window": null,
+      "lateral": 1.5,
+      "max_time": 1800,
+      "min_depth": 0.01,
+      "smoothing": 1,
+      "tolerance": 0.02,
+      "continuity": 0,
+      "iterations": 30,
+      "relaxation": 0.5,
+      "steady_tol": 0.005
+     }
+    }
+   },
+   "simulation": {
+    "job": {
+     "name": "my-simulation",
+     "workflow": "simulation"
+    },
+    "dest": {
+     "final": "output.h5",
+     "initial": "input.h5"
+    },
+    "save": {
+     "as": "db",
+     "results": [
+      "h",
+      "hmax"
+     ]
+    },
+    "source": {
+     "from": {
+      "db": {}
+     },
+     "extent": {
+      "temporal": {
+       "date": {
+        "end": "2026-12-02",
+        "start": "2026-12-02",
+        "format": "yyyy-mm-dd"
+       },
+       "time": {
+        "end": "01:00:00",
+        "start": "00:00:00",
+        "format": "HH:MM:SS"
+       }
+      }
+     },
+     "inputs": {
+      "altitude": {
+       "id": "<altitude data_table>"
+      }
+     },
+     "observations": {}
+    },
+    "general": {
+     "instr": {
+      "save": {
+       "cond": true,
+       "what": [
+        "U",
+        "Umax"
+       ],
+       "deflate": 3
+      },
+      "time": {
+       "vmax": 10,
+       "adapt": true,
+       "\u03f5dry": 1e-08
+      },
+      "dtype": 32,
+      "solver": {
+       "ad": 0,
+       "cF": 3,
+       "fct": false,
+       "cadv": "full",
+       "hmin": 0.001,
+       "rheo": "newtonian",
+       "dtmax": 5,
+       "state": "CN",
+       "scheme": "collocated",
+       "update": "split"
+      },
+      "backend": {
+       "select": "device",
+       "distributed": false
+      },
+      "physics": {
+       "g": 9.81
+      },
+      "verbose": false
+     },
+     "param": {
+      "tC": 300
+     }
+    }
+   },
+   "calibration": {
+    "job": {
+     "name": "my-calibration",
+     "workflow": "calibration"
+    },
+    "dest": {
+     "final": "output.h5",
+     "initial": "input.h5"
+    },
+    "save": {
+     "as": "db",
+     "results": [
+      "h",
+      "hmax"
+     ]
+    },
+    "source": {
+     "from": {
+      "db": {}
+     },
+     "extent": {
+      "temporal": {
+       "date": {
+        "end": "2026-12-02",
+        "start": "2026-12-02",
+        "format": "yyyy-mm-dd"
+       },
+       "time": {
+        "end": "01:00:00",
+        "start": "00:00:00",
+        "format": "HH:MM:SS"
+       }
+      }
+     },
+     "inputs": {
+      "landuse": {
+       "id": "<landuse data_table>"
+      },
+      "manning": {
+       "id": "<manning data_table>",
+       "field": "<column>"
+      },
+      "altitude": {
+       "id": "<altitude data_table>"
+      }
+     },
+     "observations": {
+      "gauge_depth": {
+       "id": "<gauge_depth data_table>",
+       "field": "<column>"
+      }
+     }
+    },
+    "general": {
+     "instr": {
+      "save": {
+       "cond": true,
+       "what": [
+        "U",
+        "Umax"
+       ],
+       "deflate": 3
+      },
+      "time": {
+       "vmax": 10,
+       "adapt": true,
+       "\u03f5dry": 1e-08
+      },
+      "dtype": 32,
+      "solver": {
+       "ad": 0,
+       "cF": 3,
+       "fct": false,
+       "cadv": "full",
+       "hmin": 0.001,
+       "rheo": "newtonian",
+       "dtmax": 5,
+       "state": "CN",
+       "scheme": "collocated",
+       "update": "split"
+      },
+      "backend": {
+       "select": "device",
+       "distributed": false
+      },
+      "physics": {
+       "g": 9.81
+      },
+      "verbose": false
+     },
+     "param": {
+      "tC": 300
+     },
+     "calibrate": {
+      "runs": 30,
+      "seed": 1,
+      "metric": "kge",
+      "tolerance": 0.05,
+      "parameters": [
+       {
+        "max": 2,
+        "min": 0.5,
+        "mode": 1,
+        "codes": "all",
+        "property": "manning",
+        "distribution": "triangular"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "workflows": {
+   "inversion": [
+    "prepare",
+    "inverse",
+    "post"
+   ],
+   "simulation": [
+    "prepare",
+    "execute",
+    "post"
+   ],
+   "calibration": [
+    "prepare",
+    "calibrate",
+    "post"
+   ]
+  }
+ },
+ "import_catalog": {
+  "link": {
+   "desc": "Link data: water exchanged between two cells",
+   "what": "links",
+   "usage": "input",
+   "format": [
+    "shp"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": false
+  },
+  "point": {
+   "desc": "Point data: a water rate at a cell, inflow or outflow",
+   "what": "points",
+   "usage": "input",
+   "format": [
+    "shp"
+   ],
+   "forcing": true,
+   "optional": true,
+   "exclusive": false,
+   "select_col": false
+  },
+  "height": {
+   "desc": "Water height data",
+   "what": "h",
+   "usage": "input",
+   "format": [
+    "h5",
+    "tif"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": true,
+   "select_col": false
+  },
+  "landuse": {
+   "desc": "Landuse data",
+   "what": "lu",
+   "usage": "input",
+   "format": [
+    "h5",
+    "tif"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": false
+  },
+  "manning": {
+   "desc": "Manning coefficient data",
+   "what": "n",
+   "usage": "input",
+   "format": [
+    "csv"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": true
+  },
+  "altitude": {
+   "desc": "Elevation data",
+   "what": "z",
+   "usage": "input",
+   "format": [
+    "h5",
+    "tif"
+   ],
+   "forcing": false,
+   "optional": false,
+   "exclusive": true,
+   "select_col": false
+  },
+  "velocity_x": {
+   "desc": "X-direction velocity data",
+   "what": "ux_obs",
+   "usage": "observation",
+   "format": [
+    "tif",
+    "h5"
+   ],
+   "optional": false,
+   "workflow": "inversion",
+   "exclusive": true,
+   "select_col": false
+  },
+  "velocity_y": {
+   "desc": "Y-direction velocity data",
+   "what": "uy_obs",
+   "usage": "observation",
+   "format": [
+    "tif",
+    "h5"
+   ],
+   "optional": false,
+   "workflow": "inversion",
+   "exclusive": true,
+   "select_col": false
+  },
+  "discharge_x": {
+   "desc": "X-direction discharge data",
+   "what": "qx",
+   "usage": "input",
+   "format": [
+    "h5",
+    "tif"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": true,
+   "select_col": false
+  },
+  "discharge_y": {
+   "desc": "Y-direction discharge data",
+   "what": "qy",
+   "usage": "input",
+   "format": [
+    "h5",
+    "tif"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": true,
+   "select_col": false
+  },
+  "gauge_depth": {
+   "desc": "Water depth measured at gauges",
+   "what": "h_gauge",
+   "usage": "observation",
+   "format": [
+    "shp"
+   ],
+   "optional": false,
+   "workflow": "calibration",
+   "exclusive": true,
+   "select_col": true
+  },
+  "infiltration": {
+   "desc": "Infiltration data",
+   "what": [
+    "K",
+    "model"
+   ],
+   "usage": "input",
+   "format": [
+    "csv"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": true
+  },
+  "succion_head": {
+   "desc": "Soil suction head data",
+   "what": "\u03c8",
+   "usage": "input",
+   "format": [
+    "csv"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": true
+  },
+  "precipitation": {
+   "desc": "Precipitation data",
+   "what": "p",
+   "usage": "input",
+   "format": [
+    "csv",
+    "h5",
+    "tif"
+   ],
+   "forcing": true,
+   "optional": true,
+   "exclusive": true,
+   "select_col": false
+  },
+  "water_surface": {
+   "desc": "Water surface elevation data",
+   "what": "eta_obs",
+   "usage": "observation",
+   "format": [
+    "tif",
+    "h5"
+   ],
+   "optional": true,
+   "workflow": "inversion",
+   "exclusive": true,
+   "select_col": false
+  },
+  "infiltration_depth": {
+   "desc": "Infiltration depth data",
+   "what": "St",
+   "usage": "input",
+   "format": [
+    "tif"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": false
+  },
+  "initial_water_content": {
+   "desc": "Initial volumetric water content data",
+   "what": "\u03b8i",
+   "usage": "input",
+   "format": [
+    "csv"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": true
+  },
+  "saturated_water_content": {
+   "desc": "Saturated volumetric water content data",
+   "what": "\u03b8s",
+   "usage": "input",
+   "format": [
+    "csv"
+   ],
+   "forcing": false,
+   "optional": true,
+   "exclusive": false,
+   "select_col": true
+  }
+ },
+ "instr_catalog": {
+  "save": {
+   "what": [
+    "U",
+    "tmax",
+    "Umax",
+    "Qmax",
+    "St"
+   ]
+  },
+  "dtype": [
+   32,
+   64
+  ],
+  "solver": {
+   "fct": [
+    true,
+    false
+   ],
+   "cadv": [
+    "full",
+    "none",
+    "x"
+   ],
+   "rheo": [
+    "coulomb",
+    "newtonian"
+   ],
+   "state": [
+    "Aud",
+    "CN"
+   ],
+   "scheme": [
+    "collocated",
+    "staggered"
+   ],
+   "update": [
+    "split",
+    "unsplit"
+   ]
+  },
+  "backend": {
+   "select": [
+    "host",
+    "device"
+   ],
+   "distributed": [
+    true,
+    false
+   ]
+  }
+ }
+}

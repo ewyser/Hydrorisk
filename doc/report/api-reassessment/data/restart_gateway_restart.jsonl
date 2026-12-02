@@ -1,0 +1,155 @@
+{"t": 0.2, "connected": 200}
+{"t": 0.2, "event": {"status": "running", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "in-progress", 45.45]]}}
+{"t": 2.3, "event": {"status": "running", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "in-progress", 63.64]]}}
+{"t": 6.3, "event": {"status": "running", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "in-progress", 100.0]]}}
+{"t": 8.4, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 8.4, "stream_ended": true}
+{"t": 10.5, "connected": 200}
+{"t": 10.5, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 10.5, "stream_ended": true}
+{"t": 12.6, "connected": 200}
+{"t": 12.6, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 12.6, "stream_ended": true}
+{"t": 14.7, "connected": 200}
+{"t": 14.7, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 14.7, "stream_ended": true}
+{"t": 16.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 18.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 20.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 22.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 24.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 26.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 28.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 30.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 32.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 34.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 36.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 38.7, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 40.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 42.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 44.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 46.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 48.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 50.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 52.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 54.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 56.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 58.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 60.8, "error": "URLError", "msg": "<urlopen error [Errno 61] Connection refused>"}
+{"t": 69.7, "connected": 200}
+{"t": 69.7, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 69.7, "stream_ended": true}
+{"t": 71.8, "connected": 200}
+{"t": 71.8, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 71.8, "stream_ended": true}
+{"t": 73.9, "connected": 200}
+{"t": 73.9, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 73.9, "stream_ended": true}
+{"t": 76.0, "connected": 200}
+{"t": 76.0, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 76.0, "stream_ended": true}
+{"t": 78.1, "connected": 200}
+{"t": 78.1, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 78.1, "stream_ended": true}
+{"t": 80.2, "connected": 200}
+{"t": 80.2, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 80.2, "stream_ended": true}
+{"t": 82.3, "connected": 200}
+{"t": 82.3, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 82.3, "stream_ended": true}
+{"t": 84.3, "connected": 200}
+{"t": 84.3, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 84.3, "stream_ended": true}
+{"t": 86.6, "connected": 200}
+{"t": 86.6, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 86.6, "stream_ended": true}
+{"t": 88.6, "connected": 200}
+{"t": 88.6, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 88.6, "stream_ended": true}
+{"t": 90.7, "connected": 200}
+{"t": 90.7, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 90.7, "stream_ended": true}
+{"t": 92.8, "connected": 200}
+{"t": 92.8, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 92.8, "stream_ended": true}
+{"t": 94.9, "connected": 200}
+{"t": 94.9, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 94.9, "stream_ended": true}
+{"t": 97.0, "connected": 200}
+{"t": 97.0, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 97.0, "stream_ended": true}
+{"t": 99.1, "connected": 200}
+{"t": 99.1, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 99.1, "stream_ended": true}
+{"t": 101.4, "connected": 200}
+{"t": 101.4, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 101.4, "stream_ended": true}
+{"t": 103.5, "connected": 200}
+{"t": 103.5, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 103.5, "stream_ended": true}
+{"t": 105.5, "connected": 200}
+{"t": 105.5, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 105.5, "stream_ended": true}
+{"t": 107.6, "connected": 200}
+{"t": 107.6, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 107.6, "stream_ended": true}
+{"t": 109.8, "connected": 200}
+{"t": 109.8, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 109.8, "stream_ended": true}
+{"t": 111.8, "connected": 200}
+{"t": 111.8, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 111.8, "stream_ended": true}
+{"t": 113.9, "connected": 200}
+{"t": 113.9, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 113.9, "stream_ended": true}
+{"t": 116.0, "connected": 200}
+{"t": 116.0, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 116.0, "stream_ended": true}
+{"t": 118.1, "connected": 200}
+{"t": 118.1, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 118.1, "stream_ended": true}
+{"t": 120.2, "connected": 200}
+{"t": 120.2, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 120.2, "stream_ended": true}
+{"t": 122.3, "connected": 200}
+{"t": 122.3, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 122.3, "stream_ended": true}
+{"t": 124.4, "connected": 200}
+{"t": 124.4, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 124.4, "stream_ended": true}
+{"t": 126.5, "connected": 200}
+{"t": 126.5, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 126.5, "stream_ended": true}
+{"t": 128.6, "connected": 200}
+{"t": 128.6, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 128.6, "stream_ended": true}
+{"t": 130.7, "connected": 200}
+{"t": 130.7, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 130.7, "stream_ended": true}
+{"t": 132.8, "connected": 200}
+{"t": 132.8, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 132.8, "stream_ended": true}
+{"t": 134.8, "connected": 200}
+{"t": 134.8, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 134.8, "stream_ended": true}
+{"t": 136.9, "connected": 200}
+{"t": 136.9, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 136.9, "stream_ended": true}
+{"t": 139.0, "connected": 200}
+{"t": 139.0, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 139.0, "stream_ended": true}
+{"t": 141.1, "connected": 200}
+{"t": 141.1, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 141.1, "stream_ended": true}
+{"t": 143.2, "connected": 200}
+{"t": 143.2, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 143.2, "stream_ended": true}
+{"t": 145.3, "connected": 200}
+{"t": 145.3, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 145.3, "stream_ended": true}
+{"t": 147.4, "connected": 200}
+{"t": 147.4, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 147.4, "stream_ended": true}
+{"t": 149.5, "connected": 200}
+{"t": 149.5, "event": {"status": "completed", "err": "", "tasks": [["prepare", "completed", 100.0], ["execute", "completed", 100.0], ["post", "completed", 100.0]]}}
+{"t": 149.5, "stream_ended": true}
